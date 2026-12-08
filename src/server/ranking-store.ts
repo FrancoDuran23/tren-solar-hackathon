@@ -38,7 +38,9 @@ export async function replaceRanking(update: RankingUpdate): Promise<RankingWrit
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    await client.query('UPDATE ranking SET in_top = FALSE, updated_at = NOW(), week_label = $1', [update.weekLabel]);
+    await client.query('UPDATE ranking SET in_top = FALSE, updated_at = NOW(), week_label = $1', [
+      update.weekLabel,
+    ]);
     if (update.emails.length > 0) {
       await client.query(
         `INSERT INTO ranking (email, in_top, updated_at, week_label)

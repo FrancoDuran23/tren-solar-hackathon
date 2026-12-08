@@ -2,10 +2,9 @@ import type { MeUser } from '../lib/me';
 import { getAuth } from './auth';
 import { authConfigured } from './env';
 
-export async function currentUser(request: Request): Promise<
-  | { configured: false }
-  | { configured: true; user: MeUser | null }
-> {
+export async function currentUser(
+  request: Request,
+): Promise<{ configured: false } | { configured: true; user: MeUser | null }> {
   if (!authConfigured()) return { configured: false };
   const auth = await getAuth();
   const result = await auth.api.getSession({ headers: request.headers });

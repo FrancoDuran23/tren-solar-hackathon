@@ -17,15 +17,23 @@ const items = [
     {[0, 1].map(() => (
       <ul class="row">
         {items.map((t) => (
-          <li>{t}<i class="sep" aria-hidden="true"></i></li>
+          <li>
+            {t}
+            <i class="sep" aria-hidden="true"></i>
+          </li>
         ))}
       </ul>
     ))}
   </div>
   <p class="sr-only">{items.join(' · ')}</p>
   <button type="button" class="toggle" aria-pressed="false" aria-label="Pausar marquee">
-    <svg class="ic-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8" fill="currentColor"/><rect x="6" y="1" width="3" height="8" fill="currentColor"/></svg>
-    <svg class="ic-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
+    <svg class="ic-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <rect x="1" y="1" width="3" height="8" fill="currentColor" />
+      <rect x="6" y="1" width="3" height="8" fill="currentColor" />
+    </svg>
+    <svg class="ic-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M2 1l7 4-7 4z" fill="currentColor" />
+    </svg>
   </button>
 </section>
 
@@ -45,7 +53,12 @@ const items = [
   .marquee {
     position: relative;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 40%, rgba(5, 7, 13, 0.12) 100%),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0) 40%,
+        rgba(5, 7, 13, 0.12) 100%
+      ),
       var(--holo);
     color: var(--cosmos-950);
     overflow: hidden;
@@ -96,9 +109,15 @@ const items = [
     opacity: 0.9;
     transform: translateY(-1px) rotate(45deg);
   }
-  .ic-play { display: none; }
-  .marquee.paused .ic-play { display: block; }
-  .marquee.paused .ic-pause { display: none; }
+  .ic-play {
+    display: none;
+  }
+  .marquee.paused .ic-play {
+    display: block;
+  }
+  .marquee.paused .ic-pause {
+    display: none;
+  }
   @keyframes run {
     to {
       transform: translateX(-50%);

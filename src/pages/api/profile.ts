@@ -20,7 +20,8 @@ function limited(key: string, now: number): boolean {
 export const GET: APIRoute = async ({ request }) => {
   try {
     const who = await currentUser(request);
-    if (!who.configured) return json(503, { error: 'El ingreso con Google todavía no está habilitado.' });
+    if (!who.configured)
+      return json(503, { error: 'El ingreso con Google todavía no está habilitado.' });
     if (!who.user) return json(401, { error: 'Entrá con Google para ver tu perfil.' });
     const stored = await readProfile(who.user.id);
     const profile = stored ?? {
@@ -30,7 +31,10 @@ export const GET: APIRoute = async ({ request }) => {
       githubUrl: '',
       oneLiner: '',
     };
-    return json(200, { profile: { ...profile, completeness: profileCompleteness(profile) }, email: who.user.email });
+    return json(200, {
+      profile: { ...profile, completeness: profileCompleteness(profile) },
+      email: who.user.email,
+    });
   } catch (err) {
     console.error('[profile]', err instanceof Error ? err.message : 'error');
     return json(503, { error: 'No pudimos leer tu perfil. Probá de nuevo en un minuto.' });
@@ -51,11 +55,16 @@ export const PUT: APIRoute = async ({ request, clientAddress }) => {
 
   try {
     const who = await currentUser(request);
-    if (!who.configured) return json(503, { error: 'El ingreso con Google todavía no está habilitado.' });
+    if (!who.configured)
+      return json(503, { error: 'El ingreso con Google todavía no está habilitado.' });
     if (!who.user) return json(401, { error: 'Entrá con Google para guardar tu perfil.' });
     const ip = clientIp(request, clientAddress);
     if (limited(`${who.user.id}:${ip}`, Date.now())) {
-      return json(429, { error: 'Demasiados guardados. Probá de nuevo en unos minutos.' }, { 'retry-after': '600' });
+      return json(
+        429,
+        { error: 'Demasiados guardados. Probá de nuevo en unos minutos.' },
+        { 'retry-after': '600' },
+      );
     }
     const saved = await writeProfile(who.user.id, input);
     return json(200, { ok: true, profile: { ...saved, completeness: profileCompleteness(saved) } });
@@ -65,4 +74,5 @@ export const PUT: APIRoute = async ({ request, clientAddress }) => {
   }
 };
 
-export const ALL: APIRoute = () => json(405, { error: 'Método no permitido.' }, { allow: 'GET, PUT' });
+export const ALL: APIRoute = () =>
+  json(405, { error: 'Método no permitido.' }, { allow: 'GET, PUT' });

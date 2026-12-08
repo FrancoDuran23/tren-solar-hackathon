@@ -14,11 +14,23 @@ export const GET: APIRoute = async ({ request }) => {
   try {
     const who = await currentUser(request);
     if (!who.configured) {
-      const body: MeResponse = { configured: false, user: null, profile: null, ranking: null, error: null };
+      const body: MeResponse = {
+        configured: false,
+        user: null,
+        profile: null,
+        ranking: null,
+        error: null,
+      };
       return json(200, { ...body });
     }
     if (!who.user) {
-      const body: MeResponse = { configured: true, user: null, profile: null, ranking: null, error: null };
+      const body: MeResponse = {
+        configured: true,
+        user: null,
+        profile: null,
+        ranking: null,
+        error: null,
+      };
       return json(200, { ...body });
     }
     const stored = await readProfile(who.user.id);
@@ -35,7 +47,13 @@ export const GET: APIRoute = async ({ request }) => {
     return json(200, { ...body });
   } catch (err) {
     console.error('[me]', err instanceof Error ? err.message : 'error');
-    const body: MeResponse = { configured: true, user: null, profile: null, ranking: null, error: SESSION_ERROR };
+    const body: MeResponse = {
+      configured: true,
+      user: null,
+      profile: null,
+      ranking: null,
+      error: SESSION_ERROR,
+    };
     return json(503, { ...body });
   }
 };

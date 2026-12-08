@@ -21,18 +21,41 @@ const year = new Date().getFullYear();
   <div class="strip" aria-hidden="true">
     <div class="strip__inner mono">
       <span>{nav.lockup}</span>
-      <span class="strip__route"><b>JUJ</b><i></i><b>HTS</b></span>
+      <span class="strip__route">
+        <b>JUJ</b>
+        <i></i>
+        <b>HTS</b>
+      </span>
       <span class="strip__right">IDEAS QUE VIAJAN MÁS LEJOS</span>
     </div>
   </div>
 
   <div class="footer__inner">
     <div class="footer__brand">
-      <img src="/brand/jujuydev-logo-white.webp" alt={nav.logoAlt} width="443" height="120" loading="lazy" decoding="async" />
+      <img
+        src="/brand/jujuydev-logo-white.webp"
+        alt={nav.logoAlt}
+        width="443"
+        height="120"
+        loading="lazy"
+        decoding="async"
+      />
       <p class="footer__made">{footer.madeIn}</p>
       <a class="footer__site" href={links.site} rel="noopener">
         {footer.site}
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 9l6-6M4 3h5v5" />
+        </svg>
       </a>
     </div>
 
@@ -40,7 +63,9 @@ const year = new Date().getFullYear();
       <p class="footer__label mono">RECORRIDO</p>
       <ul>
         {anchors.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
         ))}
       </ul>
     </nav>
@@ -48,11 +73,26 @@ const year = new Date().getFullYear();
     <div class="footer__board">
       <p class="footer__label mono">{board.label.toUpperCase()}</p>
       <dl class="board mono">
-        <div><dt>SALIDA</dt><dd>JUJUY · ONLINE</dd></div>
-        <div><dt>DESTINO</dt><dd>HACKATÓN TREN SOLAR</dd></div>
-        <div><dt>ANDÉN</dt><dd>JUJ</dd></div>
-        <div><dt>BUILD</dt><dd>{dates.buildMono}</dd></div>
-        <div><dt>GANADORES</dt><dd>{dates.winnersMono}</dd></div>
+        <div>
+          <dt>SALIDA</dt>
+          <dd>JUJUY · ONLINE</dd>
+        </div>
+        <div>
+          <dt>DESTINO</dt>
+          <dd>HACKATÓN TREN SOLAR</dd>
+        </div>
+        <div>
+          <dt>ANDÉN</dt>
+          <dd>JUJ</dd>
+        </div>
+        <div>
+          <dt>BUILD</dt>
+          <dd>{dates.buildMono}</dd>
+        </div>
+        <div>
+          <dt>GANADORES</dt>
+          <dd>{dates.winnersMono}</dd>
+        </div>
       </dl>
       {items.length > 0 && (
         <ul class="footer__links" aria-label={footer.linksLabel}>
@@ -60,7 +100,19 @@ const year = new Date().getFullYear();
             <li>
               <a href={i.href!} rel="noopener">
                 {i.label}
-                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg>
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 9l6-6M4 3h5v5" />
+                </svg>
               </a>
             </li>
           ))}
@@ -70,7 +122,9 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="footer__bottom">
-    <p class="mono">© {year} JUJUY.DEV · {footer.mono}</p>
+    <p class="mono">
+      © {year} JUJUY.DEV · {footer.mono}
+    </p>
   </div>
   <i class="footer__shard" aria-hidden="true"></i>
 </footer>
@@ -91,8 +145,27 @@ const year = new Date().getFullYear();
   .strip {
     /* Misma lámina holográfica que la franja del ticket */
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 40%, rgba(11, 14, 22, 0.08) 100%),
-      linear-gradient(100deg, #f3c9da 0%, #fff0c8 9%, #d6f6e0 18%, #c4e6ff 27%, #d9ccff 36%, #ffcde8 45%, #f6f7f9 52%, #ffe5c2 60%, #cdf2e4 68%, #c7dcff 77%, #e1cdff 86%, #f3c9da 100%);
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0) 40%,
+        rgba(11, 14, 22, 0.08) 100%
+      ),
+      linear-gradient(
+        100deg,
+        #f3c9da 0%,
+        #fff0c8 9%,
+        #d6f6e0 18%,
+        #c4e6ff 27%,
+        #d9ccff 36%,
+        #ffcde8 45%,
+        #f6f7f9 52%,
+        #ffe5c2 60%,
+        #cdf2e4 68%,
+        #c7dcff 77%,
+        #e1cdff 86%,
+        #f3c9da 100%
+      );
     color: var(--navy-950);
     border-top: 1px solid rgba(255, 255, 255, 0.5);
     border-bottom: 1px solid rgba(6, 15, 34, 0.35);
@@ -200,7 +273,16 @@ const year = new Date().getFullYear();
     color: var(--white);
     border: 1px solid var(--edge);
     padding: var(--sp-4) var(--sp-4);
-    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    clip-path: polygon(
+      12px 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 calc(100% - 12px),
+      0 12px
+    );
   }
   .board div {
     display: grid;

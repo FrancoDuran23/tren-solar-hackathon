@@ -1,4 +1,4 @@
-import { clock, effect, frame, frameLoop, init, surface, type Gpu } from 'vgpu';
+import { clock, effect, frame, frameLoop, init, surface } from 'vgpu';
 import fragment from './foil.wgsl';
 
 export interface FoilOptions {
@@ -16,16 +16,21 @@ export interface FoilOptions {
  * va encima. Devuelve dispose. Si no hay WebGPU lanza y el caller deja el
  * fallback CSS (gradientes metálicos + sheen).
  */
-export async function mountFoil(canvas: HTMLCanvasElement, opts: FoilOptions = {}): Promise<() => void> {
+export async function mountFoil(
+  canvas: HTMLCanvasElement,
+  opts: FoilOptions = {},
+): Promise<() => void> {
   if (!('gpu' in navigator)) throw new Error('WebGPU no disponible');
   let disposed = false;
-  let gpu: Gpu | undefined;
   let removeInput = () => {};
+  // Assigned once `init` resolves. `dispose` can run before that if the caller
+  // bails during init, so the release stays a no-op until the device exists.
+  let releaseGpu = () => {};
   const dispose = () => {
     if (disposed) return;
     disposed = true;
     removeInput();
-    gpu?.dispose();
+    releaseGpu();
   };
 
   const context = await init();
@@ -33,7 +38,10 @@ export async function mountFoil(canvas: HTMLCanvasElement, opts: FoilOptions = {
     context.dispose();
     return dispose;
   }
-  gpu = context;
+  const gpu = context;
+  releaseGpu = () => {
+    gpu.dispose();
+  };
 
   const output = surface(context, canvas, { dpr: [1, 2], label: 'ticket-foil' });
   const shader = effect(context, fragment, {

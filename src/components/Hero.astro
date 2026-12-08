@@ -12,7 +12,8 @@ const chip = state === 'open' ? 'Inscripción abierta' : `${TICKETS_TOTAL} ticke
 const assigned = Math.min(Math.max(config.ticketsAssigned, 0), TICKETS_TOTAL);
 const free = TICKETS_TOTAL - assigned;
 const seats = Array.from({ length: TICKETS_TOTAL }, (_, i) => i < assigned);
-const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asignar de ' + TICKETS_TOTAL;
+const ticketLabel =
+  'Ticket Hackatón Tren Solar · jujuy.dev, número por asignar de ' + TICKETS_TOTAL;
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -29,61 +30,132 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
 
   <div class="wrap">
     <div class="copy">
-      <h1 id="hero-title"><span class="vos">Y vos…</span> <span class="foil">¿te ganás<br />tu ticket?</span></h1>
+      <h1 id="hero-title">
+        <span class="vos">Y vos…</span>{' '}
+        <span class="foil">
+          ¿te ganás
+          <br />
+          tu ticket?
+        </span>
+      </h1>
       <p class="lead">
-        {TICKETS_TOTAL} tickets a la Hackatón Tren Solar. Buildeá online, subí tu proyecto y subite al tren.
+        {TICKETS_TOTAL} tickets a la Hackatón Tren Solar. Buildeá online, subí tu proyecto y subite
+        al tren.
       </p>
       <div class="ctas">
         {state === 'open' && (
-          <a class="cta cta-primary" href={config.lumaUrl!} target="_blank" rel="noopener noreferrer">
-            Inscribite en Luma <span class="arrow" aria-hidden="true">→</span>
+          <a
+            class="cta cta-primary"
+            href={config.lumaUrl!}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Inscribite en Luma{' '}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         )}
         {state === 'soon' && (
           <a class="cta cta-primary" href="#tablero">
-            {copy.cta.soon} <span class="arrow" aria-hidden="true">→</span>
+            {copy.cta.soon}{' '}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         )}
         {state === 'closed' && (
           <span class="cta cta-closed" role="link" aria-disabled="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <rect x="3" y="7" width="10" height="7" rx="1" />
+              <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+            </svg>
             Inscripción cerrada
           </span>
         )}
-        {state === 'closed'
-          ? <a class="cta cta-secondary" href="#proyectos">Ver proyectos</a>
-          : <a class="cta cta-secondary" href="#como">Ver cómo funciona</a>}
+        {state === 'closed' ? (
+          <a class="cta cta-secondary" href="#proyectos">
+            Ver proyectos
+          </a>
+        ) : (
+          <a class="cta cta-secondary" href="#como">
+            Ver cómo funciona
+          </a>
+        )}
       </div>
       <dl class="facts mono">
-        <div><dt>BUILD</dt><dd>{dates.buildMono}</dd></div>
-        <div><dt>WORKSHOPS</dt><dd>ESAS SEMANAS</dd></div>
-        <div><dt>GANADORES</dt><dd>{dates.winnersMono}</dd></div>
+        <div>
+          <dt>BUILD</dt>
+          <dd>{dates.buildMono}</dd>
+        </div>
+        <div>
+          <dt>WORKSHOPS</dt>
+          <dd>ESAS SEMANAS</dd>
+        </div>
+        <div>
+          <dt>GANADORES</dt>
+          <dd>{dates.winnersMono}</dd>
+        </div>
       </dl>
     </div>
 
     <div class="stage">
-      <p class="chip mono"><span class="dot"></span>{chip}</p>
+      <p class="chip mono">
+        <span class="dot"></span>
+        {chip}
+      </p>
       <div class="stage-box">
         <div class="stack" data-stack>
           <i class="glow" aria-hidden="true"></i>
-          <div class="layer l3"><Ticket ghost /></div>
-          <div class="layer l2"><Ticket ghost /></div>
-          <div class="layer l1" data-tilt role="img" aria-label={ticketLabel}><Ticket /></div>
+          <div class="layer l3">
+            <Ticket ghost />
+          </div>
+          <div class="layer l2">
+            <Ticket ghost />
+          </div>
+          <div class="layer l1" data-tilt role="img" aria-label={ticketLabel}>
+            <Ticket />
+          </div>
         </div>
       </div>
       <div class="box">
-        <p class="pill mono"><span class="dot"></span>{TICKETS_TOTAL} TICKETS · {TICKETS_TOTAL} JUJEÑOS</p>
+        <p class="pill mono">
+          <span class="dot"></span>
+          {TICKETS_TOTAL} TICKETS · {TICKETS_TOTAL} JUJEÑOS
+        </p>
         <ul class="seats" aria-label={`${free} de ${TICKETS_TOTAL} asientos libres`}>
-          {seats.map((taken) => <li class:list={['seat', { taken }]}></li>)}
+          {seats.map((taken) => (
+            <li class:list={['seat', { taken }]}></li>
+          ))}
         </ul>
-        <p class="legend mono">{free === TICKETS_TOTAL ? `${TICKETS_TOTAL} asientos libres` : `${free} asientos libres`}</p>
+        <p class="legend mono">
+          {free === TICKETS_TOTAL ? `${TICKETS_TOTAL} asientos libres` : `${free} asientos libres`}
+        </p>
       </div>
     </div>
   </div>
 
   <a class="scroll mono" href="#como" aria-label="Bajar al contenido">
     <span>BAJÁ AL ANDÉN</span>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="M7 1v12M2 8l5 5 5-5" />
+    </svg>
   </a>
 </section>
 
@@ -262,8 +334,12 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
         #ff8a3d 90%,
         #fff4e4 100%
       );
-    background-size: 280% 100%, 150% 100%;
-    background-position: 80% 50%, 0% 50%;
+    background-size:
+      280% 100%,
+      150% 100%;
+    background-position:
+      80% 50%,
+      0% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -272,8 +348,16 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
     animation: foil-letters 2.8s linear infinite;
   }
   @keyframes foil-letters {
-    from { background-position: 130% 50%, 0% 50%; }
-    to { background-position: -30% 50%, 100% 50%; }
+    from {
+      background-position:
+        130% 50%,
+        0% 50%;
+    }
+    to {
+      background-position:
+        -30% 50%,
+        100% 50%;
+    }
   }
   .lead {
     margin: var(--sp-6) 0 0;
@@ -447,7 +531,8 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
   }
   .l1 {
     z-index: 2;
-    filter: drop-shadow(0 30px 40px rgba(6, 15, 34, 0.75)) drop-shadow(0 0 28px rgba(255, 90, 31, 0.22));
+    filter: drop-shadow(0 30px 40px rgba(6, 15, 34, 0.75))
+      drop-shadow(0 0 28px rgba(255, 90, 31, 0.22));
     transform: rotateX(var(--rx)) rotateY(var(--ry));
     transition:
       transform var(--dur-base) var(--ease-out),
@@ -606,13 +691,15 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
         transform: translateY(0) rotateX(calc(var(--rx) + 6deg)) rotateY(calc(var(--ry) - 8deg));
       }
       50% {
-        transform: translateY(-14px) rotateX(calc(var(--rx) + 8deg)) rotateY(calc(var(--ry) - 11deg));
+        transform: translateY(-14px) rotateX(calc(var(--rx) + 8deg))
+          rotateY(calc(var(--ry) - 11deg));
       }
     }
     .stack.is-hover .l1 {
       animation: none;
       transform: rotateX(var(--rx)) rotateY(var(--ry));
-      filter: drop-shadow(0 44px 56px rgba(6, 15, 34, 0.8)) drop-shadow(0 0 40px rgba(255, 90, 31, 0.3));
+      filter: drop-shadow(0 44px 56px rgba(6, 15, 34, 0.8))
+        drop-shadow(0 0 40px rgba(255, 90, 31, 0.3));
     }
     .box {
       align-items: flex-end;
@@ -649,7 +736,9 @@ const ticketLabel = 'Ticket Hackatón Tren Solar · jujuy.dev, número por asign
       animation: none !important;
     }
     .foil {
-      background-position: 46% 50%, 28% 50%;
+      background-position:
+        46% 50%,
+        28% 50%;
     }
     .l1 {
       transform: none !important;

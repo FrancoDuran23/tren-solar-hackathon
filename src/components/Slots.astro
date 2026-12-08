@@ -8,7 +8,9 @@ const { slots } = copy;
     <div class="tickets">
       {[slots.a, slots.b].map((t) => (
         <article class="stub tk-panel tk-corner">
-          <p class="num"><span>{t.n}</span> · {t.label}</p>
+          <p class="num">
+            <span>{t.n}</span> · {t.label}
+          </p>
           <p class="desc">{t.text}</p>
         </article>
       ))}
@@ -35,7 +37,12 @@ const { slots } = copy;
     height: 640px;
     transform: translateY(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%, rgba(255, 122, 42, 0.55) 0, rgba(255, 90, 31, 0.28) 32%, rgba(255, 90, 31, 0) 66%);
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 122, 42, 0.55) 0,
+      rgba(255, 90, 31, 0.28) 32%,
+      rgba(255, 90, 31, 0) 66%
+    );
     pointer-events: none;
   }
   .inner {

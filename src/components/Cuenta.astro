@@ -13,7 +13,9 @@ const { profile: p, ranking: r, auth } = copy;
     <div class="panel tk-panel tk-corner">
       <div data-signed-out>
         <p class="lead">{p.signedOut}</p>
-        <button type="button" class="btn" data-signin>{auth.signIn}</button>
+        <button type="button" class="btn" data-signin>
+          {auth.signIn}
+        </button>
         <p class="note" data-auth-note hidden role="status"></p>
       </div>
 
@@ -30,56 +32,128 @@ const { profile: p, ranking: r, auth } = copy;
           >
             <div class="meter__fill" id="perfil-meter-fill"></div>
           </div>
-          <p class="meter__pct mono" id="perfil-meter-label">0%</p>
+          <p class="meter__pct mono" id="perfil-meter-label">
+            0%
+          </p>
         </div>
-        <p class="unsaved" id="perfil-unsaved" hidden>{p.unsaved}</p>
+        <p class="unsaved" id="perfil-unsaved" hidden>
+          {p.unsaved}
+        </p>
 
         <div class="field">
-          <label class="mono" for="p-email">{p.email}</label>
-          <input id="p-email" name="email" type="email" readonly autocomplete="email" aria-describedby="p-email-help" />
-          <p class="help" id="p-email-help">{p.emailHelp}</p>
+          <label class="mono" for="p-email">
+            {p.email}
+          </label>
+          <input
+            id="p-email"
+            name="email"
+            type="email"
+            readonly
+            autocomplete="email"
+            aria-describedby="p-email-help"
+          />
+          <p class="help" id="p-email-help">
+            {p.emailHelp}
+          </p>
         </div>
 
         <div class="field" data-pf="fullName">
-          <label class="mono" for="p-nombre">{p.fullName}</label>
-          <input id="p-nombre" name="fullName" type="text" required maxlength="120" autocomplete="name" aria-describedby="p-nombre-help e-fullName" />
-          <p class="help" id="p-nombre-help">{p.fullNameHelp}</p>
+          <label class="mono" for="p-nombre">
+            {p.fullName}
+          </label>
+          <input
+            id="p-nombre"
+            name="fullName"
+            type="text"
+            required
+            maxlength="120"
+            autocomplete="name"
+            aria-describedby="p-nombre-help e-fullName"
+          />
+          <p class="help" id="p-nombre-help">
+            {p.fullNameHelp}
+          </p>
           <p class="err" id="e-fullName" role="alert"></p>
         </div>
 
         <div class="field check" data-pf="livesInJujuy">
           <label class="chk">
-            <input id="p-jujuy" name="livesInJujuy" type="checkbox" aria-describedby="p-jujuy-help e-livesInJujuy" />
+            <input
+              id="p-jujuy"
+              name="livesInJujuy"
+              type="checkbox"
+              aria-describedby="p-jujuy-help e-livesInJujuy"
+            />
             <span>{p.jujuy}</span>
           </label>
-          <p class="help" id="p-jujuy-help">{p.jujuyHelp}</p>
+          <p class="help" id="p-jujuy-help">
+            {p.jujuyHelp}
+          </p>
           <p class="err" id="e-livesInJujuy" role="alert"></p>
         </div>
 
         <div class="field" data-pf="localidad">
-          <label class="mono" for="p-localidad">{p.localidad}</label>
-          <input id="p-localidad" name="localidad" type="text" maxlength="80" autocomplete="address-level2" aria-describedby="p-localidad-help e-localidad" />
-          <p class="help" id="p-localidad-help">{p.localidadHelp}</p>
+          <label class="mono" for="p-localidad">
+            {p.localidad}
+          </label>
+          <input
+            id="p-localidad"
+            name="localidad"
+            type="text"
+            maxlength="80"
+            autocomplete="address-level2"
+            aria-describedby="p-localidad-help e-localidad"
+          />
+          <p class="help" id="p-localidad-help">
+            {p.localidadHelp}
+          </p>
           <p class="err" id="e-localidad" role="alert"></p>
         </div>
 
         <div class="field" data-pf="githubUrl">
-          <label class="mono" for="p-github">{p.github}</label>
-          <input id="p-github" name="githubUrl" type="url" maxlength="300" placeholder="https://github.com/…" autocomplete="url" aria-describedby="p-github-help e-githubUrl" />
-          <p class="help" id="p-github-help">{p.githubHelp}</p>
+          <label class="mono" for="p-github">
+            {p.github}
+          </label>
+          <input
+            id="p-github"
+            name="githubUrl"
+            type="url"
+            maxlength="300"
+            placeholder="https://github.com/…"
+            autocomplete="url"
+            aria-describedby="p-github-help e-githubUrl"
+          />
+          <p class="help" id="p-github-help">
+            {p.githubHelp}
+          </p>
           <p class="err" id="e-githubUrl" role="alert"></p>
         </div>
 
         <div class="field" data-pf="oneLiner">
-          <label class="mono" for="p-line">{p.oneLiner}</label>
-          <input id="p-line" name="oneLiner" type="text" maxlength="120" aria-describedby="p-line-help e-oneLiner" />
-          <p class="help" id="p-line-help">{p.oneLinerHelp} <span id="p-count" class="mono">0/120</span></p>
+          <label class="mono" for="p-line">
+            {p.oneLiner}
+          </label>
+          <input
+            id="p-line"
+            name="oneLiner"
+            type="text"
+            maxlength="120"
+            aria-describedby="p-line-help e-oneLiner"
+          />
+          <p class="help" id="p-line-help">
+            {p.oneLinerHelp}{' '}
+            <span id="p-count" class="mono">
+              0/120
+            </span>
+          </p>
           <p class="err" id="e-oneLiner" role="alert"></p>
         </div>
 
         <ul class="steps" id="perfil-steps" aria-label={p.steps}></ul>
 
-        <button type="submit" class="btn" id="perfil-save">{p.save}</button>
+        <button type="submit" class="btn" id="perfil-save">
+          {p.save}
+        </button>
         <p class="note" id="perfil-status" role="status"></p>
       </form>
     </div>
@@ -90,10 +164,16 @@ const { profile: p, ranking: r, auth } = copy;
   <div class="wrap">
     <h2 id="estado-title">{r.h2}</h2>
     <p class="lead">{r.lead}</p>
-    <p class="msg" id="estado-msg" role="status">{r.signedOut}</p>
+    <p class="msg" id="estado-msg" role="status">
+      {r.signedOut}
+    </p>
     <p data-estado-actions>
-      <button type="button" class="btn" data-signin>{auth.signIn}</button>
-      <a class="btn btn--ghost" id="estado-perfil" href="#perfil" hidden>{r.goProfile}</a>
+      <button type="button" class="btn" data-signin>
+        {auth.signIn}
+      </button>
+      <a class="btn btn--ghost" id="estado-perfil" href="#perfil" hidden>
+        {r.goProfile}
+      </a>
     </p>
     <p class="note" data-auth-note hidden role="status"></p>
     <article class="card tk-panel" id="estado-card" hidden>
@@ -107,7 +187,13 @@ const { profile: p, ranking: r, auth } = copy;
 
 <script>
   import { copy } from '../content/copy';
-  import { loadMe, notifyAuth, onAuthChange, signInWithGoogle, invalidateMe } from '../lib/auth-client';
+  import {
+    loadMe,
+    notifyAuth,
+    onAuthChange,
+    signInWithGoogle,
+    invalidateMe,
+  } from '../lib/auth-client';
   import type { MeResponse } from '../lib/me';
   import {
     PROFILE_CHECKS,
@@ -174,7 +260,9 @@ const { profile: p, ranking: r, auth } = copy;
     for (const key of PROFILE_CHECKS) {
       const el = document.getElementById(`e-${key}`);
       if (el) el.textContent = errors[key] ?? '';
-      form?.querySelector<HTMLElement>(`[data-pf="${key}"]`)?.classList.toggle('bad', Boolean(errors[key]));
+      form
+        ?.querySelector<HTMLElement>(`[data-pf="${key}"]`)
+        ?.classList.toggle('bad', Boolean(errors[key]));
     }
   }
 
@@ -201,9 +289,11 @@ const { profile: p, ranking: r, auth } = copy;
     const signedIn = Boolean(me.user);
     if (signedOut) signedOut.hidden = signedIn;
     if (form) form.hidden = !signedIn;
-    document.querySelectorAll<HTMLButtonElement>('#perfil [data-signin], #mi-estado [data-signin]').forEach((btn) => {
-      btn.hidden = signedIn;
-    });
+    document
+      .querySelectorAll<HTMLButtonElement>('#perfil [data-signin], #mi-estado [data-signin]')
+      .forEach((btn) => {
+        btn.hidden = signedIn;
+      });
 
     if (!me.user || !me.profile) {
       savedCompleteness = 0;
@@ -267,13 +357,15 @@ const { profile: p, ranking: r, auth } = copy;
       estadoCard.hidden = false;
       estadoCard.dataset.in = me.ranking.inTop ? 'true' : 'false';
     }
-    if (estadoResult) estadoResult.textContent = me.ranking.inTop ? copy.ranking.inTop : copy.ranking.out;
+    if (estadoResult)
+      estadoResult.textContent = me.ranking.inTop ? copy.ranking.inTop : copy.ranking.out;
     if (estadoMeta) {
       const bits: string[] = [];
       if (me.ranking.weekLabel) bits.push(me.ranking.weekLabel);
       if (me.ranking.updatedAt) {
         const d = new Date(me.ranking.updatedAt);
-        if (!Number.isNaN(d.getTime())) bits.push(d.toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' }));
+        if (!Number.isNaN(d.getTime()))
+          bits.push(d.toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' }));
       }
       estadoMeta.textContent = bits.length ? `${copy.ranking.updated} · ${bits.join(' · ')}` : '';
     }
@@ -299,7 +391,10 @@ const { profile: p, ranking: r, auth } = copy;
       body: JSON.stringify(input),
     })
       .then(async (res) => {
-        const body = (await res.json().catch(() => ({}))) as { error?: string; errors?: ProfileErrors };
+        const body = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          errors?: ProfileErrors;
+        };
         if (res.status === 422 && body.errors) {
           showErrors(body.errors);
           status.textContent = '';
@@ -323,28 +418,32 @@ const { profile: p, ranking: r, auth } = copy;
       });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('#perfil [data-signin], #mi-estado [data-signin]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const note = btn.parentElement?.querySelector<HTMLElement>('[data-auth-note]') ?? btn.parentElement?.parentElement?.querySelector<HTMLElement>('[data-auth-note]');
-      btn.disabled = true;
-      void loadMe().then(async (me) => {
-        if (!me.configured) {
-          if (note) {
-            note.hidden = false;
-            note.textContent = copy.auth.unavailable;
+  document
+    .querySelectorAll<HTMLButtonElement>('#perfil [data-signin], #mi-estado [data-signin]')
+    .forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const note =
+          btn.parentElement?.querySelector<HTMLElement>('[data-auth-note]') ??
+          btn.parentElement?.parentElement?.querySelector<HTMLElement>('[data-auth-note]');
+        btn.disabled = true;
+        void loadMe().then(async (me) => {
+          if (!me.configured) {
+            if (note) {
+              note.hidden = false;
+              note.textContent = copy.auth.unavailable;
+            }
+            btn.disabled = false;
+            return;
           }
-          btn.disabled = false;
-          return;
-        }
-        const err = await signInWithGoogle();
-        if (err && note) {
-          note.hidden = false;
-          note.textContent = err;
-          btn.disabled = false;
-        }
+          const err = await signInWithGoogle();
+          if (err && note) {
+            note.hidden = false;
+            note.textContent = err;
+            btn.disabled = false;
+          }
+        });
       });
     });
-  });
 
   const refresh = () => {
     void loadMe().then(paint);
@@ -354,19 +453,52 @@ const { profile: p, ranking: r, auth } = copy;
 </script>
 
 <style>
-  .cuenta, .estado { background: var(--cosmos-900); padding: var(--sp-16) 0; border-top: 1px solid var(--edge); }
-  .estado { background: var(--cosmos-950); }
-  .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--gutter); }
-  h2 { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h2); line-height: var(--lh-h2); margin: 0 0 var(--sp-4); }
-  .lead { color: var(--text-muted); font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 62ch; margin: 0 0 var(--sp-6); }
-  .mono { font-family: var(--font-mono); }
-  .panel, .card {
+  .cuenta,
+  .estado {
+    background: var(--cosmos-900);
+    padding: var(--sp-16) 0;
+    border-top: 1px solid var(--edge);
+  }
+  .estado {
+    background: var(--cosmos-950);
+  }
+  .wrap {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    margin: 0 0 var(--sp-4);
+  }
+  .lead {
+    color: var(--text-muted);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    max-width: 62ch;
+    margin: 0 0 var(--sp-6);
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .panel,
+  .card {
     border-radius: 0;
     padding: var(--sp-6);
     max-width: 720px;
   }
-  form { display: grid; gap: var(--sp-4); }
-  .meter-row { display: flex; align-items: center; gap: var(--sp-4); }
+  form {
+    display: grid;
+    gap: var(--sp-4);
+  }
+  .meter-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+  }
   .meter {
     flex: 1;
     height: 10px;
@@ -374,12 +506,36 @@ const { profile: p, ranking: r, auth } = copy;
     border-radius: 0;
     overflow: hidden;
   }
-  .meter__fill { height: 100%; width: 0; background: var(--orange-500); }
-  .meter__pct { margin: 0; font-weight: 700; min-width: 4ch; color: var(--orange-300); }
-  .unsaved { margin: 0; color: var(--orange-300); font-size: var(--fs-small); }
-  .field { display: grid; gap: 6px; }
-  label.mono { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200); font-weight: 700; }
-  input[type='text'], input[type='email'], input[type='url'] {
+  .meter__fill {
+    height: 100%;
+    width: 0;
+    background: var(--orange-500);
+  }
+  .meter__pct {
+    margin: 0;
+    font-weight: 700;
+    min-width: 4ch;
+    color: var(--orange-300);
+  }
+  .unsaved {
+    margin: 0;
+    color: var(--orange-300);
+    font-size: var(--fs-small);
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  label.mono {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-200);
+    font-weight: 700;
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='url'] {
     width: 100%;
     box-sizing: border-box;
     min-height: 48px;
@@ -390,19 +546,69 @@ const { profile: p, ranking: r, auth } = copy;
     border-radius: 0;
     font: inherit;
   }
-  input[readonly] { opacity: 0.8; }
-  input:focus-visible { outline: none; border-color: var(--orange-500); box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.35); }
-  .field.bad input { border-color: var(--error); }
-  .help, .err, .note, .msg, .private, .meta { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
-  .err:not(:empty) { color: var(--error); }
-  .err:not(:empty)::before { content: '⚠ '; }
-  .chk { display: flex; gap: var(--sp-3); align-items: center; font-weight: 600; cursor: pointer; min-height: 44px; }
-  .chk input { width: 22px; height: 22px; accent-color: var(--orange-500); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
-  .steps li { color: var(--text-muted); font-size: var(--fs-small); }
-  .steps li::before { content: '/ '; font-family: var(--font-mono); color: var(--orange-500); }
-  .steps li.ok { color: var(--text); }
-  .steps li.ok::before { content: '/ '; color: var(--success); }
+  input[readonly] {
+    opacity: 0.8;
+  }
+  input:focus-visible {
+    outline: none;
+    border-color: var(--orange-500);
+    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.35);
+  }
+  .field.bad input {
+    border-color: var(--error);
+  }
+  .help,
+  .err,
+  .note,
+  .msg,
+  .private,
+  .meta {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .err:not(:empty) {
+    color: var(--error);
+  }
+  .err:not(:empty)::before {
+    content: '⚠ ';
+  }
+  .chk {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .chk input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--orange-500);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .steps li {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .steps li::before {
+    content: '/ ';
+    font-family: var(--font-mono);
+    color: var(--orange-500);
+  }
+  .steps li.ok {
+    color: var(--text);
+  }
+  .steps li.ok::before {
+    content: '/ ';
+    color: var(--success);
+  }
   .btn {
     justify-self: start;
     min-height: 48px;
@@ -419,17 +625,60 @@ const { profile: p, ranking: r, auth } = copy;
     display: inline-flex;
     align-items: center;
   }
-  .btn:hover:not(:disabled) { background: var(--orange-400); }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  [data-estado-actions] { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
-  .btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--edge-strong); clip-path: none; }
-  .note:not(:empty) { color: var(--orange-300); }
-  .card[data-in='true']::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--holo); }
-  .kicker { margin: 0 0 var(--sp-2); letter-spacing: 0.12em; font-size: 12px; color: var(--orange-300); font-weight: 700; }
-  .result { margin: 0 0 var(--sp-3); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); }
-  .card[data-in='false'] .result { color: var(--text-muted); }
-  [hidden] { display: none !important; }
+  .btn:hover:not(:disabled) {
+    background: var(--orange-400);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  [data-estado-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: center;
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--edge-strong);
+    clip-path: none;
+  }
+  .note:not(:empty) {
+    color: var(--orange-300);
+  }
+  .card[data-in='true']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: var(--holo);
+  }
+  .kicker {
+    margin: 0 0 var(--sp-2);
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--orange-300);
+    font-weight: 700;
+  }
+  .result {
+    margin: 0 0 var(--sp-3);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+  }
+  .card[data-in='false'] .result {
+    color: var(--text-muted);
+  }
+  [hidden] {
+    display: none !important;
+  }
   @media (max-width: 767px) {
-    .panel, .card { padding: var(--sp-4); }
+    .panel,
+    .card {
+      padding: var(--sp-4);
+    }
   }
 </style>

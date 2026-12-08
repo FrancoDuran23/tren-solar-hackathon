@@ -6,16 +6,16 @@
 import { dates } from './content/dates';
 
 export type RegistrationState = 'soon' | 'open' | 'closed';
-export type SubmissionsState = 'closed' | 'open';
+type SubmissionsState = 'closed' | 'open';
 
-export interface Deadline {
+interface Deadline {
   /** ISO 8601 con offset, ej. "2026-11-30T23:59:00-03:00" */
   iso: string;
   /** true ⇒ tablero en modo "tentativo" */
   tentative: boolean;
 }
 
-export interface Workshop {
+interface Workshop {
   day: string;
   time: string;
   topic: string;
@@ -24,7 +24,7 @@ export interface Workshop {
   url?: string;
 }
 
-export interface Juror {
+interface Juror {
   name: string;
   role: string;
   /** Ruta bajo /public, opcional (sin foto ⇒ silueta) */

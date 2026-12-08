@@ -46,7 +46,14 @@ export async function writeProfile(userId: string, input: ProfileInput): Promise
        one_liner = EXCLUDED.one_liner,
        updated_at = NOW()
      RETURNING full_name, lives_in_jujuy, localidad, github_url, one_liner`,
-    [userId, input.fullName.trim(), input.livesInJujuy, input.localidad.trim(), github, input.oneLiner.trim()],
+    [
+      userId,
+      input.fullName.trim(),
+      input.livesInJujuy,
+      input.localidad.trim(),
+      github,
+      input.oneLiner.trim(),
+    ],
   );
   const row = rows[0];
   if (!row) throw new Error('No se pudo guardar el perfil');

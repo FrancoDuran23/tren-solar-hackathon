@@ -30,6 +30,8 @@ export const PROFILE_CHECKS: readonly ProfileCheckKey[] = [
 ];
 
 function clean(v: string): string {
+  // Drop ASCII controls other than tab, LF, and CR. The class is intentional.
+  // eslint-disable-next-line no-control-regex
   return v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
 }
 
@@ -77,13 +79,17 @@ export function profileCompleteness(p: ProfileInput): number {
 export function validateProfileInput(p: ProfileInput): ProfileErrors {
   const errors: ProfileErrors = {};
   const name = p.fullName.trim();
-  if (name !== '' && !nameOk(name)) errors.fullName = 'Nombre y apellido, entre 3 y 120 caracteres.';
+  if (name !== '' && !nameOk(name))
+    errors.fullName = 'Nombre y apellido, entre 3 y 120 caracteres.';
   const loc = p.localidad.trim();
-  if (loc !== '' && (loc.length < 2 || loc.length > 80)) errors.localidad = 'Entre 2 y 80 caracteres.';
+  if (loc !== '' && (loc.length < 2 || loc.length > 80))
+    errors.localidad = 'Entre 2 y 80 caracteres.';
   const gh = p.githubUrl.trim();
-  if (gh !== '' && normalizeGithubUrl(gh) === null) errors.githubUrl = 'URL https de github.com (usuario o repo).';
+  if (gh !== '' && normalizeGithubUrl(gh) === null)
+    errors.githubUrl = 'URL https de github.com (usuario o repo).';
   const line = p.oneLiner.trim();
-  if (line !== '' && (line.length < 3 || line.length > 120)) errors.oneLiner = 'Entre 3 y 120 caracteres.';
+  if (line !== '' && (line.length < 3 || line.length > 120))
+    errors.oneLiner = 'Entre 3 y 120 caracteres.';
   return errors;
 }
 

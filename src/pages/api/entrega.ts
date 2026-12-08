@@ -20,14 +20,23 @@ function limited(ip: string, now: number): boolean {
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   recent.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
+  if (hits.size > 5000)
+    for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
   return recent.length > MAX_PER_WINDOW;
 }
 
-const json = (status: number, body: Record<string, unknown>, headers: Record<string, string> = {}) =>
+const json = (
+  status: number,
+  body: Record<string, unknown>,
+  headers: Record<string, string> = {},
+) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...headers,
+    },
   });
 
 async function hackerId(email: string, at: string): Promise<string> {
@@ -53,7 +62,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     userId = who.user.id;
   } catch (err) {
     console.error('[entrega] sesión', err instanceof Error ? err.message : 'error');
-    return json(503, { ok: false, error: 'No pudimos verificar tu sesión. Probá de nuevo en un minuto.' });
+    return json(503, {
+      ok: false,
+      error: 'No pudimos verificar tu sesión. Probá de nuevo en un minuto.',
+    });
   }
 
   if (!entregaEditsOpen(Date.now())) {
@@ -63,7 +75,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const declared = Number(request.headers.get('content-length') ?? 0);
   if (declared > MAX_PAYLOAD) return json(413, { ok: false, error: 'Payload demasiado grande.' });
   const text = await request.text();
-  if (text.length > MAX_PAYLOAD) return json(413, { ok: false, error: 'Payload demasiado grande.' });
+  if (text.length > MAX_PAYLOAD)
+    return json(413, { ok: false, error: 'Payload demasiado grande.' });
 
   let raw: unknown;
   try {
@@ -82,13 +95,19 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(200, { ok: true, hackerId: await hackerId(input.email || 'x', at), at });
   }
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || clientAddress || 'unknown';
+  const ip =
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || clientAddress || 'unknown';
   if (limited(ip, Date.now())) {
-    return json(429, { ok: false, error: 'Demasiados envíos. Probá de nuevo en unos minutos.' }, { 'retry-after': '600' });
+    return json(
+      429,
+      { ok: false, error: 'Demasiados envíos. Probá de nuevo en unos minutos.' },
+      { 'retry-after': '600' },
+    );
   }
 
   const errors = validateEntrega(input);
-  if (Object.keys(errors).length > 0) return json(422, { ok: false, error: 'Revisá los campos.', errors });
+  if (Object.keys(errors).length > 0)
+    return json(422, { ok: false, error: 'Revisá los campos.', errors });
 
   const id = await hackerId(input.email, at);
   const result = await finishEntrega(
@@ -107,7 +126,12 @@ export const GET: APIRoute = async ({ request }) => {
     if (!saved) return json(200, { ok: true, entrega: null });
     return json(200, {
       ok: true,
-      entrega: { hackerId: saved.hackerId, submittedAt: saved.submittedAt, updatedAt: saved.updatedAt, input: saved.input },
+      entrega: {
+        hackerId: saved.hackerId,
+        submittedAt: saved.submittedAt,
+        updatedAt: saved.updatedAt,
+        input: saved.input,
+      },
     });
   } catch (err) {
     console.error('[entrega] lectura', err instanceof Error ? err.message : 'error');
@@ -115,4 +139,5 @@ export const GET: APIRoute = async ({ request }) => {
   }
 };
 
-export const ALL: APIRoute = () => json(405, { ok: false, error: 'Método no permitido.' }, { allow: 'GET, POST' });
+export const ALL: APIRoute = () =>
+  json(405, { ok: false, error: 'Método no permitido.' }, { allow: 'GET, POST' });

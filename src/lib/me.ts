@@ -7,7 +7,7 @@ export interface MeUser {
   image: string | null;
 }
 
-export interface MeProfile extends ProfileInput {
+interface MeProfile extends ProfileInput {
   completeness: number;
 }
 

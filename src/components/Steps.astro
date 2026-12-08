@@ -15,7 +15,10 @@ const stops = ['INSCRIPCIÓN', 'BUILD', 'ABORDAJE'];
   <div class="inner">
     <header class="head">
       <h2 id="steps-title">{steps.h2}</h2>
-      <p class="sub">Una semana online para ganarte el asiento. Tres paradas, un solo destino: la Hackatón Tren Solar.</p>
+      <p class="sub">
+        Una semana online para ganarte el asiento. Tres paradas, un solo destino: la Hackatón Tren
+        Solar.
+      </p>
     </header>
 
     <ol class="line">
@@ -27,7 +30,17 @@ const stops = ['INSCRIPCIÓN', 'BUILD', 'ABORDAJE'];
               <span class="n">{s.n}</span>
               <span class="tag">PARADA · {stops[i]}</span>
             </header>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[i]} />
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={icons[i]}
+            />
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <i class="chamfer" aria-hidden="true"></i>
@@ -138,7 +151,11 @@ const stops = ['INSCRIPCIÓN', 'BUILD', 'ABORDAJE'];
     content: '';
     position: absolute;
     inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, 0.025) 15px 16px);
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 15px,
+      rgba(255, 255, 255, 0.025) 15px 16px
+    );
     pointer-events: none;
   }
   .card:hover {

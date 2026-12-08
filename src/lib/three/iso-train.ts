@@ -112,7 +112,12 @@ export function mountIsoTrain(canvas: HTMLCanvasElement, opts: IsoTrainOptions):
   const stopsS = stops.map(smoothLen);
   const scale = opts.view?.scale ?? SCALE;
 
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power',
+  });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -127,7 +132,9 @@ export function mountIsoTrain(canvas: HTMLCanvasElement, opts: IsoTrainOptions):
   const camera = new OrthographicCamera(-hw, hw, hh, -hh, -200, 400);
   const az = opts.view?.az ?? AZ;
   const el = opts.view?.el ?? EL;
-  camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(120);
+  camera.position
+    .set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el))
+    .multiplyScalar(120);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
@@ -148,7 +155,8 @@ export function mountIsoTrain(canvas: HTMLCanvasElement, opts: IsoTrainOptions):
     return new Vector2((dx * ez.y - ez.x * dy) / det, (ex.x * dy - dx * ex.y) / det);
   };
   /** Punto del viewBox (px) → NDC */
-  const svgToNdc = (p: { x: number; y: number }) => new Vector2((p.x / viewBox.w) * 2 - 1, 1 - (p.y / viewBox.h) * 2);
+  const svgToNdc = (p: { x: number; y: number }) =>
+    new Vector2((p.x / viewBox.w) * 2 - 1, 1 - (p.y / viewBox.h) * 2);
   /** Longitud sobre el path → punto del suelo (x, z) */
   const groundAt = (l: number) => {
     const L = Math.min(total, Math.max(0, l));
