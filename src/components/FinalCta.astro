@@ -20,7 +20,9 @@ const c = sections.finalCta;
       <p class="text">{c.text}</p>
       <div class="ctas">
         <Cta size="lg" />
-        <a class="link mono" href="#entrega">ENTREGAR PROYECTO →</a>
+        <a class="link mono" href="#entrega">
+          ENTREGAR PROYECTO →
+        </a>
       </div>
     </div>
 
@@ -28,14 +30,38 @@ const c = sections.finalCta;
     <div class="stub" aria-hidden="true">
       <div class="stub-head mono">
         <span>ADMIT ONE</span>
-        <span class="stub-brand"><img src="/brand/jujuydev-logo-white.webp" alt="" width="443" height="120" loading="lazy" decoding="async" /></span>
+        <span class="stub-brand">
+          <img
+            src="/brand/jujuydev-logo-white.webp"
+            alt=""
+            width="443"
+            height="120"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
       </div>
-      <p class="no">N° <span class="dots">··</span><span class="of">/{TICKETS_TOTAL}</span></p>
+      <p class="no">
+        N° <span class="dots">··</span>
+        <span class="of">/{TICKETS_TOTAL}</span>
+      </p>
       <dl class="grid mono">
-        <div><dt>VAGÓN</dt><dd>01</dd></div>
-        <div><dt>ANDÉN</dt><dd>JUJ</dd></div>
-        <div><dt>GATE</dt><dd>HTS</dd></div>
-        <div><dt>DESTINO</dt><dd>TREN SOLAR</dd></div>
+        <div>
+          <dt>VAGÓN</dt>
+          <dd>01</dd>
+        </div>
+        <div>
+          <dt>ANDÉN</dt>
+          <dd>JUJ</dd>
+        </div>
+        <div>
+          <dt>GATE</dt>
+          <dd>HTS</dd>
+        </div>
+        <div>
+          <dt>DESTINO</dt>
+          <dd>TREN SOLAR</dd>
+        </div>
       </dl>
       <p class="legal mono">UNAUTHORISED RESALE PROHIBITED · VÁLIDO SOLO CON RESIDENCIA EN JUJUY</p>
       <i class="stripe"></i>
@@ -71,7 +97,12 @@ const c = sections.finalCta;
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(5, 7, 13, 0.28) 0%, rgba(5, 7, 13, 0.08) 42%, rgba(5, 7, 13, 0.4) 100%),
+      linear-gradient(
+        180deg,
+        rgba(5, 7, 13, 0.28) 0%,
+        rgba(5, 7, 13, 0.08) 42%,
+        rgba(5, 7, 13, 0.4) 100%
+      ),
       linear-gradient(90deg, rgba(5, 7, 13, 0.42), rgba(5, 7, 13, 0.05));
   }
   .sun {
@@ -155,9 +186,14 @@ const c = sections.finalCta;
     display: grid;
     gap: 10px;
     clip-path: polygon(
-      14px 0, calc(100% - 14px) 0, 100% 14px,
-      100% calc(100% - 14px), calc(100% - 14px) 100%,
-      14px 100%, 0 calc(100% - 14px), 0 14px
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 calc(100% - 14px),
+      0 14px
     );
     outline: 1px solid rgba(214, 222, 236, 0.28);
     outline-offset: -1px;

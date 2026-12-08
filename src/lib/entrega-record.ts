@@ -22,7 +22,9 @@ export const ENTREGA_MUTABLE_COLUMNS = [
   'updated_at',
 ] as const;
 
-const UPDATE_SET = ENTREGA_MUTABLE_COLUMNS.map((column) => `${column} = EXCLUDED.${column}`).join(',\n  ');
+const UPDATE_SET = ENTREGA_MUTABLE_COLUMNS.map((column) => `${column} = EXCLUDED.${column}`).join(
+  ',\n  ',
+);
 
 export const CREATE_ENTREGA_SQL = `
 CREATE TABLE IF NOT EXISTS entrega (
@@ -114,7 +116,7 @@ function toIso(value: Date | string): string {
   return date.toISOString();
 }
 
-export function mapEntregaRow(row: EntregaSqlRow): StoredEntrega {
+function mapEntregaRow(row: EntregaSqlRow): StoredEntrega {
   return {
     userId: row.user_id,
     hackerId: row.hacker_id,

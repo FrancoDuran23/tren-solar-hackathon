@@ -23,5 +23,7 @@ export const env = {
 
 /** Google + Neon + secreto. Sin esto la landing sigue en pie y las routes responden 503. */
 export function authConfigured(): boolean {
-  return Boolean(env.databaseUrl && env.betterAuthSecret && env.googleClientId && env.googleClientSecret);
+  return Boolean(
+    env.databaseUrl && env.betterAuthSecret && env.googleClientId && env.googleClientSecret,
+  );
 }

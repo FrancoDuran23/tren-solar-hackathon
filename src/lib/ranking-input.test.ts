@@ -23,9 +23,13 @@ describe('ranking admin body', () => {
   });
 
   it('rechaza más de 30 y emails rotos', () => {
-    const many = parseRankingBody({ emails: Array.from({ length: 31 }, (_, i) => `a${i}@jujuy.dev`) });
+    const many = parseRankingBody({
+      emails: Array.from({ length: 31 }, (_, i) => `a${i}@jujuy.dev`),
+    });
     assert.equal(many.ok, false);
-    const atCap = parseRankingBody({ emails: Array.from({ length: 30 }, (_, i) => `a${i}@jujuy.dev`) });
+    const atCap = parseRankingBody({
+      emails: Array.from({ length: 30 }, (_, i) => `a${i}@jujuy.dev`),
+    });
     assert.equal(atCap.ok, true);
     const bad = parseRankingBody({ emails: ['no-es-email'] });
     assert.equal(bad.ok, false);

@@ -12,8 +12,7 @@ export const sections = {
     title: 'Workshops de la semana.',
     columns: ['DÍA', 'HORA', 'TEMA', 'SPEAKER', 'ESTADO'],
     soonNote: `Workshops ${dates.workshops}, del ${dates.build}.`,
-    soonText:
-      `Hay workshops ${dates.workshops} del build, del ${dates.build}, para destrabar producto, tech y pitch. La grilla de día y speaker se publica en esa ventana.`,
+    soonText: `Hay workshops ${dates.workshops} del build, del ${dates.build}, para destrabar producto, tech y pitch. La grilla de día y speaker se publica en esa ventana.`,
     soonPill: 'PRÓXIMAMENTE',
     livePill: 'ONLINE',
     notify: 'Avisame cuando salga la agenda →',
@@ -31,8 +30,7 @@ export const sections = {
   },
   sponsor: {
     title: 'Sponsor sorpresa a bordo.',
-    text:
-      'Hay un sponsor en este tren que todavía no podemos nombrar. El nombre viaja sellado y se abre en la Hackatón Tren Solar.',
+    text: 'Hay un sponsor en este tren que todavía no podemos nombrar. El nombre viaja sellado y se abre en la Hackatón Tren Solar.',
     chip: 'CLASIFICADO · SE ABRE EN EL HACKATHON',
     soon: 'Próximamente',
     rows: [

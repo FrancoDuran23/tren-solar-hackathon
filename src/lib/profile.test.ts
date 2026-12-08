@@ -22,8 +22,27 @@ describe('perfil', () => {
   });
 
   it('suma de a 20', () => {
-    assert.equal(profileCompleteness({ ...full, fullName: '', livesInJujuy: false, localidad: '', githubUrl: '', oneLiner: '' }), 0);
-    assert.equal(profileCompleteness({ ...full, livesInJujuy: false, localidad: '', githubUrl: '', oneLiner: '' }), 20);
+    assert.equal(
+      profileCompleteness({
+        ...full,
+        fullName: '',
+        livesInJujuy: false,
+        localidad: '',
+        githubUrl: '',
+        oneLiner: '',
+      }),
+      0,
+    );
+    assert.equal(
+      profileCompleteness({
+        ...full,
+        livesInJujuy: false,
+        localidad: '',
+        githubUrl: '',
+        oneLiner: '',
+      }),
+      20,
+    );
     assert.equal(profileCompleteness({ ...full, localidad: '', githubUrl: '', oneLiner: '' }), 40);
     assert.equal(profileCompleteness({ ...full, githubUrl: '', oneLiner: '' }), 60);
     assert.equal(profileCompleteness({ ...full, oneLiner: '' }), 80);
@@ -35,20 +54,36 @@ describe('perfil', () => {
   });
 
   it('normaliza GitHub y rechaza otros hosts', () => {
-    assert.equal(normalizeGithubUrl('https://www.github.com/Ana/Repo/'), 'https://github.com/Ana/Repo');
+    assert.equal(
+      normalizeGithubUrl('https://www.github.com/Ana/Repo/'),
+      'https://github.com/Ana/Repo',
+    );
     assert.equal(normalizeGithubUrl('http://github.com/ana'), null);
     assert.equal(normalizeGithubUrl('https://gitlab.com/ana'), null);
     assert.equal(normalizeGithubUrl('https://github.com/'), null);
   });
 
   it('deja guardar un borrador y marca el formato inválido', () => {
-    assert.deepEqual(validateProfileInput({ ...full, fullName: '', githubUrl: '', oneLiner: '' }), {});
-    assert.equal(validateProfileInput({ ...full, fullName: 'Ana' }).fullName, 'Nombre y apellido, entre 3 y 120 caracteres.');
-    assert.equal(validateProfileInput({ ...full, githubUrl: 'https://gitlab.com/a' }).githubUrl !== undefined, true);
+    assert.deepEqual(
+      validateProfileInput({ ...full, fullName: '', githubUrl: '', oneLiner: '' }),
+      {},
+    );
+    assert.equal(
+      validateProfileInput({ ...full, fullName: 'Ana' }).fullName,
+      'Nombre y apellido, entre 3 y 120 caracteres.',
+    );
+    assert.equal(
+      validateProfileInput({ ...full, githubUrl: 'https://gitlab.com/a' }).githubUrl !== undefined,
+      true,
+    );
   });
 
   it('coerce acepta solo el boolean true', () => {
-    const p = coerceProfile({ fullName: ' Ana Pérez ', livesInJujuy: 'sí', githubUrl: 'https://github.com/ana' });
+    const p = coerceProfile({
+      fullName: ' Ana Pérez ',
+      livesInJujuy: 'sí',
+      githubUrl: 'https://github.com/ana',
+    });
     assert.equal(p.fullName, 'Ana Pérez');
     assert.equal(p.livesInJujuy, false);
     assert.equal(p.githubUrl, 'https://github.com/ana');

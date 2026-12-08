@@ -1,7 +1,7 @@
 import type { MeResponse } from './me';
 import { SIGNED_OUT } from './me';
 
-export const AUTH_CHANGED = 'pre:auth';
+const AUTH_CHANGED = 'pre:auth';
 
 const SESSION_ERROR = 'No pudimos verificar tu sesión. Recargá en un minuto.';
 
@@ -22,7 +22,10 @@ export function invalidateMe(): void {
 export function loadMe(force = false): Promise<MeResponse> {
   if (force) inflight = null;
   if (!inflight) {
-    inflight = fetch('/api/me', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+    inflight = fetch('/api/me', {
+      credentials: 'same-origin',
+      headers: { accept: 'application/json' },
+    })
       .then(async (res) => {
         const body = (await res.json().catch(() => null)) as MeResponse | null;
         if (body && typeof body.configured === 'boolean') return body;
@@ -41,7 +44,10 @@ export async function signInWithGoogle(): Promise<string | null> {
     callbackURL: '/#perfil',
   });
   if (result.error) {
-    const message = 'message' in result.error && typeof result.error.message === 'string' ? result.error.message : '';
+    const message =
+      'message' in result.error && typeof result.error.message === 'string'
+        ? result.error.message
+        : '';
     return message || 'No pudimos entrar con Google.';
   }
   return null;

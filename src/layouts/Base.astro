@@ -45,7 +45,9 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url);
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body id="top">
-    <a class="skip" href="#main">{a11y.skipToContent}</a>
+    <a class="skip" href="#main">
+      {a11y.skipToContent}
+    </a>
     <Nav />
     <main id="main">
       <slot />

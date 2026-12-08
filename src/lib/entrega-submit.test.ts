@@ -63,7 +63,10 @@ function silent(over: Partial<EntregaDelivery> = {}): EntregaDelivery {
 describe('entrega en Neon', () => {
   it('crea la tabla con una fila por usuario', () => {
     assert.match(CREATE_ENTREGA_SQL, /CREATE TABLE IF NOT EXISTS entrega/);
-    assert.match(CREATE_ENTREGA_SQL, /user_id TEXT PRIMARY KEY REFERENCES "user"\(id\) ON DELETE CASCADE/);
+    assert.match(
+      CREATE_ENTREGA_SQL,
+      /user_id TEXT PRIMARY KEY REFERENCES "user"\(id\) ON DELETE CASCADE/,
+    );
     assert.match(CREATE_ENTREGA_SQL, /hacker_id TEXT NOT NULL/);
     assert.match(CREATE_ENTREGA_SQL, /submitted_at TIMESTAMPTZ NOT NULL/);
     const mutable = ENTREGA_MUTABLE_COLUMNS as readonly string[];
@@ -195,33 +198,48 @@ describe('POST /api/entrega', () => {
 
   it('con webhook reenvía el payload guardado y no falla si el destino responde mal o cae', async () => {
     const saved = mergeEntrega(null, write());
-    const seen: { url: string; hackerId: string; submittedAt: string; repo: string; userId: string }[] = [];
-    const ok = await finishEntrega(write(), silent({
-      save: async () => saved,
-      webhookUrl: ' https://hooks.example/entrega ',
-      post: async (url, payload) => {
-        seen.push({
-          url,
-          hackerId: payload.hackerId,
-          submittedAt: payload.submittedAt,
-          repo: payload.repo,
-          userId: payload.userId,
-        });
-        return { ok: true, status: 200 };
-      },
-    }));
-    const down = await finishEntrega(write(), silent({
-      save: async () => saved,
-      webhookUrl: 'https://hooks.example/entrega',
-      post: async () => ({ ok: false, status: 502 }),
-    }));
-    const thrown = await finishEntrega(write(), silent({
-      save: async () => saved,
-      webhookUrl: 'https://hooks.example/entrega',
-      post: async () => {
-        throw new Error('timeout');
-      },
-    }));
+    const seen: {
+      url: string;
+      hackerId: string;
+      submittedAt: string;
+      repo: string;
+      userId: string;
+    }[] = [];
+    const ok = await finishEntrega(
+      write(),
+      silent({
+        save: async () => saved,
+        webhookUrl: ' https://hooks.example/entrega ',
+        post: async (url, payload) => {
+          seen.push({
+            url,
+            hackerId: payload.hackerId,
+            submittedAt: payload.submittedAt,
+            repo: payload.repo,
+            userId: payload.userId,
+          });
+          return { ok: true, status: 200 };
+        },
+      }),
+    );
+    const down = await finishEntrega(
+      write(),
+      silent({
+        save: async () => saved,
+        webhookUrl: 'https://hooks.example/entrega',
+        post: async () => ({ ok: false, status: 502 }),
+      }),
+    );
+    const thrown = await finishEntrega(
+      write(),
+      silent({
+        save: async () => saved,
+        webhookUrl: 'https://hooks.example/entrega',
+        post: async () => {
+          throw new Error('timeout');
+        },
+      }),
+    );
 
     assert.equal(ok.status, 200);
     assert.deepEqual(seen, [
@@ -242,16 +260,19 @@ describe('POST /api/entrega', () => {
 
   it('si Neon no guarda, responde 503 y no llama al webhook', async () => {
     let posted = false;
-    const result = await finishEntrega(write(), silent({
-      webhookUrl: 'https://hooks.example/entrega',
-      save: async () => {
-        throw new Error('Sin base');
-      },
-      post: async () => {
-        posted = true;
-        return { ok: true, status: 200 };
-      },
-    }));
+    const result = await finishEntrega(
+      write(),
+      silent({
+        webhookUrl: 'https://hooks.example/entrega',
+        save: async () => {
+          throw new Error('Sin base');
+        },
+        post: async () => {
+          posted = true;
+          return { ok: true, status: 200 };
+        },
+      }),
+    );
     assert.equal(result.status, 503);
     assert.deepEqual(result.body, { ok: false, error: ENTREGA_SAVE_ERROR });
     assert.equal(posted, false);
@@ -262,7 +283,12 @@ describe('POST /api/entrega', () => {
     assert.equal(src.includes('501'), false);
     assert.equal(src.includes('Destino de entregas no configurado'), false);
     const saveAt = src.indexOf('finishEntrega(');
-    const gates = ['profileCompleteness(stored)', '?.website', 'limited(ip', 'validateEntrega(input)'];
+    const gates = [
+      'profileCompleteness(stored)',
+      '?.website',
+      'limited(ip',
+      'validateEntrega(input)',
+    ];
     assert.ok(saveAt > 0);
     for (const gate of gates) assert.ok(src.indexOf(gate) < saveAt, gate);
     assert.match(src, /save: saveEntrega/);

@@ -37,7 +37,21 @@
   --silver: #d6deec;
   --edge: rgba(214, 222, 236, 0.22);
   --edge-strong: rgba(214, 222, 236, 0.4);
-  --holo: linear-gradient(100deg, #f0a7c6 0%, #ffd9a8 8%, #bdf3d8 16%, #9fd6ff 25%, #c3b5ff 34%, #ffb6e0 43%, #eef2f7 50%, #ffcf9a 58%, #a8ecd9 66%, #a5c8ff 75%, #d2b8ff 84%, #f0a7c6 100%);
+  --holo: linear-gradient(
+    100deg,
+    #f0a7c6 0%,
+    #ffd9a8 8%,
+    #bdf3d8 16%,
+    #9fd6ff 25%,
+    #c3b5ff 34%,
+    #ffb6e0 43%,
+    #eef2f7 50%,
+    #ffcf9a 58%,
+    #a8ecd9 66%,
+    #a5c8ff 75%,
+    #d2b8ff 84%,
+    #f0a7c6 100%
+  );
   --chamfer-lg: 14px;
 
   /* §1.1 Semánticos */

@@ -11,7 +11,13 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test src/lib/profile.test.ts src/lib/ranking-input.test.ts src/lib/secret.test.ts src/lib/entrega-window.test.ts src/lib/entrega-submit.test.ts src/lib/entrega-record.test.ts src/lib/route-tour.test.ts",
+    "test": "node --experimental-strip-types --test 'src/**/*.test.ts'",
+    "lint": "eslint .",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "knip": "knip",
+    "test:e2e": "playwright test",
+    "gate": "npm run check && npm test && npm run lint && npm run format:check && npm run knip && npm run build && npm run test:e2e",
     "astro": "astro"
   },
   "dependencies": {
@@ -34,9 +40,19 @@
     "vgpu": "^0.6.0"
   },
   "devDependencies": {
+    "@astrojs/node": "^11.1.15",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.186.0"
+    "@types/three": "^0.186.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.3",
+    "knip": "^6.53.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript-eslint": "^8.75.0"
   }
 }

@@ -55,15 +55,38 @@ const cells: [number, number][] = [];
 <div class:list={['ticket', { ghost }]} aria-hidden={ghost ? 'true' : undefined} data-ticket>
   <div class="body">
     <!-- Cosmos arriba (planetas del arte del poster) fundido con la foto del tren cinematic -->
-    <img class="scene" src="/brand/solar-train-fondo-franco.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" />
-    <img class="cosmos" src="/brand/solar-train-sky.jpg" alt="" width="1024" height="512" loading="lazy" decoding="async" />
+    <img
+      class="scene"
+      src="/brand/solar-train-fondo-franco.webp"
+      alt=""
+      width="1774"
+      height="887"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      class="cosmos"
+      src="/brand/solar-train-sky.jpg"
+      alt=""
+      width="1024"
+      height="512"
+      loading="lazy"
+      decoding="async"
+    />
     <i class="stars" aria-hidden="true"></i>
     <i class="shade" aria-hidden="true"></i>
     <i class="glow" aria-hidden="true"></i>
     <i class="grain" aria-hidden="true"></i>
 
-    <p class="corner corner-tl mono">JUJUY<i>/</i>ARGENTINA</p>
-    <p class="corner corner-tr mono"><span>LA ENERGÍA</span><span>DEL FUTURO</span><span>TAMBIÉN ES</span><span>NUESTRA</span></p>
+    <p class="corner corner-tl mono">
+      JUJUY<i>/</i>ARGENTINA
+    </p>
+    <p class="corner corner-tr mono">
+      <span>LA ENERGÍA</span>
+      <span>DEL FUTURO</span>
+      <span>TAMBIÉN ES</span>
+      <span>NUESTRA</span>
+    </p>
 
     <h3 class="title">
       <span class="t1">Hackatón</span>
@@ -71,7 +94,13 @@ const cells: [number, number][] = [];
     </h3>
     <p class="tagline mono">IDEAS QUE VIAJAN MÁS LEJOS</p>
 
-    <p class="coords mono"><i aria-hidden="true"></i><span>23.9000° S<br />67.1000° W</span></p>
+    <p class="coords mono">
+      <i aria-hidden="true"></i>
+      <span>
+        23.9000° S<br />
+        67.1000° W
+      </span>
+    </p>
 
     <!-- Franja holográfica iridiscente (foil vgpu con fallback CSS) con pestaña oscura a la izquierda -->
     <div class="strip" data-body>
@@ -80,7 +109,17 @@ const cells: [number, number][] = [];
       <i class="sheen" aria-hidden="true"></i>
       {!ghost && <canvas class="foil-gl" data-foil-gl aria-hidden="true"></canvas>}
       <div class="tab">
-        <p class="tab-brand mono"><img src="/brand/jujuydev-logo-white.webp" alt="" width="443" height="120" loading="lazy" decoding="async" /><i>/</i></p>
+        <p class="tab-brand mono">
+          <img
+            src="/brand/jujuydev-logo-white.webp"
+            alt=""
+            width="443"
+            height="120"
+            loading="lazy"
+            decoding="async"
+          />
+          <i>/</i>
+        </p>
       </div>
       <p class="tab-lines mono">
         <span>BUILD · {dates.buildMono}</span>
@@ -94,32 +133,70 @@ const cells: [number, number][] = [];
 
   <div class="stub">
     <div class="stub-head">
-      <span class="admit">ADMIT ONE<i aria-hidden="true">/</i></span>
-      <svg class="orbit-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3c3 3 4 7.5 3 12h-6c-1-4.5 0-9 3-12z" /><circle cx="12" cy="10" r="1.6" /><path d="M9 13l-3 3 3-.5M15 13l3 3-3-.5M10.5 15.5 12 20l1.5-4.5" />
+      <span class="admit">
+        ADMIT ONE<i aria-hidden="true">/</i>
+      </span>
+      <svg
+        class="orbit-ic"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3c3 3 4 7.5 3 12h-6c-1-4.5 0-9 3-12z" />
+        <circle cx="12" cy="10" r="1.6" />
+        <path d="M9 13l-3 3 3-.5M15 13l3 3-3-.5M10.5 15.5 12 20l1.5-4.5" />
       </svg>
     </div>
     <dl class="grid mono">
-      <div class="full dest"><dt>DESTINO</dt><dd>HACKATÓN TREN SOLAR</dd><i aria-hidden="true"></i></div>
-      <div><dt>VAGÓN</dt><dd>01</dd></div>
-      <div><dt>ASIENTO</dt><dd>303</dd></div>
-      <div><dt>GATE</dt><dd>HTS</dd></div>
-      <div><dt>HACKER ID</dt><dd>JDV-2026-001</dd></div>
+      <div class="full dest">
+        <dt>DESTINO</dt>
+        <dd>HACKATÓN TREN SOLAR</dd>
+        <i aria-hidden="true"></i>
+      </div>
+      <div>
+        <dt>VAGÓN</dt>
+        <dd>01</dd>
+      </div>
+      <div>
+        <dt>ASIENTO</dt>
+        <dd>303</dd>
+      </div>
+      <div>
+        <dt>GATE</dt>
+        <dd>HTS</dd>
+      </div>
+      <div>
+        <dt>HACKER ID</dt>
+        <dd>JDV-2026-001</dd>
+      </div>
     </dl>
     <div class="codes">
       <svg class="barcode" viewBox="0 0 120 28" aria-hidden="true">
-        {bars.map((b) => <rect x={b.x} y="0" width={b.w} height="28" fill="#f2f4f7" />)}
+        {bars.map((b) => (
+          <rect x={b.x} y="0" width={b.w} height="28" fill="#f2f4f7" />
+        ))}
       </svg>
       <span class={`qr ${isOpen ? 'qr-live' : ''}`} aria-hidden="true">
         <svg viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges">
-          {cells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" fill="#f2f4f7" />)}
+          {cells.map(([x, y]) => (
+            <rect x={x} y={y} width="1" height="1" fill="#f2f4f7" />
+          ))}
           <rect x="7.5" y="7.5" width="6" height="6" fill="#0b0e16" />
           <rect x="8.5" y="8.5" width="4" height="4" fill="#f2f4f7" />
           <rect x="9.5" y="9.5" width="2" height="2" fill="#ff5a1f" />
         </svg>
       </span>
     </div>
-    <p class="foot mono">JUJUY<i>/</i>ARGENTINA<i>/</i><span class="legal">UNAUTHORISED RESALE PROHIBITED · VÁLIDO SOLO CON RESIDENCIA EN JUJUY</span></p>
+    <p class="foot mono">
+      JUJUY<i>/</i>ARGENTINA<i>/</i>
+      <span class="legal">
+        UNAUTHORISED RESALE PROHIBITED · VÁLIDO SOLO CON RESIDENCIA EN JUJUY
+      </span>
+    </p>
     <i class="ctri ctri-tr" aria-hidden="true"></i>
     <i class="ctri ctri-br" aria-hidden="true"></i>
   </div>
@@ -144,11 +221,17 @@ const cells: [number, number][] = [];
     background: var(--night);
     /* Chanfles metálicos en las 4 esquinas + notches en la perforación */
     clip-path: polygon(
-      var(--edge) 0, calc(100% - var(--edge)) 0, 100% var(--edge),
-      100% calc(100% - var(--edge)), calc(100% - var(--edge)) 100%,
-      var(--edge) 100%, 0 calc(100% - var(--edge)), 0 var(--edge)
+      var(--edge) 0,
+      calc(100% - var(--edge)) 0,
+      100% var(--edge),
+      100% calc(100% - var(--edge)),
+      calc(100% - var(--edge)) 100%,
+      var(--edge) 100%,
+      0 calc(100% - var(--edge)),
+      0 var(--edge)
     );
-    --hole: radial-gradient(circle var(--notch) at 0 var(--body-h), transparent 98%, #000 100%),
+    --hole:
+      radial-gradient(circle var(--notch) at 0 var(--body-h), transparent 98%, #000 100%),
       radial-gradient(circle var(--notch) at 100% var(--body-h), transparent 98%, #000 100%);
     -webkit-mask: var(--hole);
     -webkit-mask-composite: source-in;
@@ -230,8 +313,20 @@ const cells: [number, number][] = [];
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.7) 34%, rgba(7, 9, 15, 0.1) 60%, rgba(7, 9, 15, 0.04) 100%),
-      linear-gradient(180deg, rgba(7, 9, 15, 0.5) 0%, rgba(7, 9, 15, 0) 26%, rgba(7, 9, 15, 0) 66%, rgba(7, 9, 15, 0.6) 100%);
+      linear-gradient(
+        90deg,
+        rgba(7, 9, 15, 0.94) 0%,
+        rgba(7, 9, 15, 0.7) 34%,
+        rgba(7, 9, 15, 0.1) 60%,
+        rgba(7, 9, 15, 0.04) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(7, 9, 15, 0.5) 0%,
+        rgba(7, 9, 15, 0) 26%,
+        rgba(7, 9, 15, 0) 66%,
+        rgba(7, 9, 15, 0.6) 100%
+      );
   }
   /* Luz del atardecer detrás del tren (naranja quemado), como el destello de la ref */
   .glow {
@@ -240,7 +335,12 @@ const cells: [number, number][] = [];
     top: 22%;
     width: 60%;
     height: 50%;
-    background: radial-gradient(50% 50% at 50% 50%, rgba(255, 150, 70, 0.4), rgba(255, 120, 50, 0.12) 45%, transparent 70%);
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      rgba(255, 150, 70, 0.4),
+      rgba(255, 120, 50, 0.12) 45%,
+      transparent 70%
+    );
     filter: blur(6px);
     mix-blend-mode: screen;
   }
@@ -347,8 +447,18 @@ const cells: [number, number][] = [];
     position: absolute;
     background: rgba(255, 255, 255, 0.7);
   }
-  .coords i::before { left: 50%; top: 0; width: 1px; height: 100%; }
-  .coords i::after { top: 50%; left: 0; height: 1px; width: 100%; }
+  .coords i::before {
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+  }
+  .coords i::after {
+    top: 50%;
+    left: 0;
+    height: 1px;
+    width: 100%;
+  }
 
   /* Franja holográfica */
   .strip {
@@ -373,8 +483,23 @@ const cells: [number, number][] = [];
       radial-gradient(16% 120% at 78% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
       linear-gradient(
         100deg,
-        #e9eef5 0%, #ff7fb6 6%, #ff9a5e 11%, #ffd86a 16%, #5fe0b8 22%, #33b9ff 29%, #6f6cff 36%, #d660ff 42%, #ff7fd0 48%,
-        #f4f6fa 53%, #ffb86b 59%, #5ee8c8 65%, #3aa9ff 72%, #8f7cff 79%, #ff7fb6 86%, #ffd86a 92%, #e9eef5 100%
+        #e9eef5 0%,
+        #ff7fb6 6%,
+        #ff9a5e 11%,
+        #ffd86a 16%,
+        #5fe0b8 22%,
+        #33b9ff 29%,
+        #6f6cff 36%,
+        #d660ff 42%,
+        #ff7fd0 48%,
+        #f4f6fa 53%,
+        #ffb86b 59%,
+        #5ee8c8 65%,
+        #3aa9ff 72%,
+        #8f7cff 79%,
+        #ff7fb6 86%,
+        #ffd86a 92%,
+        #e9eef5 100%
       );
     animation: holo-drift 16s ease-in-out infinite alternate;
   }
@@ -383,8 +508,13 @@ const cells: [number, number][] = [];
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0 1px, rgba(255, 255, 255, 0) 1px 3px, rgba(20, 24, 40, 0.18) 3px 4px, rgba(255, 255, 255, 0) 4px 6px);
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0 1px,
+      rgba(255, 255, 255, 0) 1px 3px,
+      rgba(20, 24, 40, 0.18) 3px 4px,
+      rgba(255, 255, 255, 0) 4px 6px
+    );
     mix-blend-mode: overlay;
   }
   /* Vetas topográficas grabadas sobre la lámina */
@@ -401,17 +531,36 @@ const cells: [number, number][] = [];
     transform: translateX(-30%);
   }
   @keyframes holo-drift {
-    from { transform: translateX(0); }
-    to { transform: translateX(-52%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-52%);
+    }
   }
   .sheen {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(115deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.9) 48%, rgba(255, 255, 255, 0) 56%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 74%, rgba(11, 14, 22, 0.3) 100%);
-    background-size: 240% 100%, 100% 100%;
-    background-position: calc(var(--sheen, 18) * 1%) 0, 0 0;
+      linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 40%,
+        rgba(255, 255, 255, 0.9) 48%,
+        rgba(255, 255, 255, 0) 56%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.32),
+        rgba(255, 255, 255, 0) 22%,
+        rgba(255, 255, 255, 0) 74%,
+        rgba(11, 14, 22, 0.3) 100%
+      );
+    background-size:
+      240% 100%,
+      100% 100%;
+    background-position:
+      calc(var(--sheen, 18) * 1%) 0,
+      0 0;
     transition: background-position var(--dur-slow) var(--ease-out);
   }
   .foil-gl {
@@ -597,7 +746,9 @@ const cells: [number, number][] = [];
     animation-delay: 0.3s;
   }
   @keyframes pulse {
-    50% { opacity: 0.25; }
+    50% {
+      opacity: 0.25;
+    }
   }
   .codes {
     margin-top: auto;
@@ -666,7 +817,8 @@ const cells: [number, number][] = [];
       width: 880px;
       height: 320px;
       flex-direction: row;
-      --hole: radial-gradient(circle var(--notch) at var(--body-w) 0, transparent 98%, #000 100%),
+      --hole:
+        radial-gradient(circle var(--notch) at var(--body-w) 0, transparent 98%, #000 100%),
         radial-gradient(circle var(--notch) at var(--body-w) 100%, transparent 98%, #000 100%);
     }
     .body {
@@ -684,8 +836,20 @@ const cells: [number, number][] = [];
     }
     .shade {
       background:
-        linear-gradient(90deg, rgba(7, 9, 15, 0.96) 0%, rgba(7, 9, 15, 0.8) 30%, rgba(7, 9, 15, 0.14) 56%, rgba(7, 9, 15, 0.04) 100%),
-        linear-gradient(180deg, rgba(7, 9, 15, 0.45) 0%, rgba(7, 9, 15, 0) 24%, rgba(7, 9, 15, 0) 66%, rgba(7, 9, 15, 0.55) 100%);
+        linear-gradient(
+          90deg,
+          rgba(7, 9, 15, 0.96) 0%,
+          rgba(7, 9, 15, 0.8) 30%,
+          rgba(7, 9, 15, 0.14) 56%,
+          rgba(7, 9, 15, 0.04) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(7, 9, 15, 0.45) 0%,
+          rgba(7, 9, 15, 0) 24%,
+          rgba(7, 9, 15, 0) 66%,
+          rgba(7, 9, 15, 0.55) 100%
+        );
     }
     .corner {
       top: 20px;

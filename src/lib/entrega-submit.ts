@@ -37,7 +37,10 @@ export async function postEntregaWebhook(
   return { ok: res.ok, status: res.status };
 }
 
-export async function finishEntrega(write: EntregaWrite, deps: EntregaDelivery): Promise<EntregaFinish> {
+export async function finishEntrega(
+  write: EntregaWrite,
+  deps: EntregaDelivery,
+): Promise<EntregaFinish> {
   const log = deps.log ?? ((message: string) => console.error(message));
   let saved: StoredEntrega;
   try {

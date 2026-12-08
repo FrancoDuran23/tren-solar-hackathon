@@ -20,7 +20,9 @@ const { nav, a11y, auth } = copy;
     <div class="nav__session" id="nav-session">
       <button type="button" class="nav-auth" data-signin aria-label={auth.signIn}>
         <span class="nav-auth__long">{auth.signIn}</span>
-        <span class="nav-auth__short" aria-hidden="true">{auth.signInShort}</span>
+        <span class="nav-auth__short" aria-hidden="true">
+          {auth.signInShort}
+        </span>
       </button>
       <div class="nav-user" data-signed-in hidden>
         <a class="nav-user__link" href="#perfil">
@@ -30,13 +32,19 @@ const { nav, a11y, auth } = copy;
           </span>
           <span class="nav-user__name" data-name></span>
         </a>
-        <a class="nav-user__estado" href="#mi-estado">{auth.estado}</a>
-        <button type="button" class="nav-out" data-signout>{auth.signOut}</button>
+        <a class="nav-user__estado" href="#mi-estado">
+          {auth.estado}
+        </a>
+        <button type="button" class="nav-out" data-signout>
+          {auth.signOut}
+        </button>
       </div>
       <p class="nav-note" data-auth-note hidden role="status"></p>
     </div>
 
-    <div class="nav__cta"><Cta size="sm" /></div>
+    <div class="nav__cta">
+      <Cta size="sm" />
+    </div>
 
     <button
       class="nav__toggle"
@@ -47,7 +55,9 @@ const { nav, a11y, auth } = copy;
       data-open-label={a11y.menuOpen}
       data-close-label={a11y.menuClose}
     >
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
   </div>
   <div
@@ -161,11 +171,26 @@ const { nav, a11y, auth } = copy;
     color: var(--cosmos-950);
     cursor: pointer;
   }
-  .nav-auth:hover:not(:disabled) { background: var(--orange-400); }
-  .nav-auth:disabled { opacity: 0.55; cursor: not-allowed; }
-  .nav-auth__short { display: none; }
-  .nav-user { display: flex; align-items: center; gap: var(--sp-2); }
-  .nav-user__link { color: var(--text); gap: var(--sp-2); padding: 0 4px; }
+  .nav-auth:hover:not(:disabled) {
+    background: var(--orange-400);
+  }
+  .nav-auth:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .nav-auth__short {
+    display: none;
+  }
+  .nav-user {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .nav-user__link {
+    color: var(--text);
+    gap: var(--sp-2);
+    padding: 0 4px;
+  }
   .nav-user__avatar {
     width: 32px;
     height: 32px;
@@ -180,13 +205,21 @@ const { nav, a11y, auth } = copy;
     font-size: 12px;
     font-weight: 700;
   }
-  .nav-user__avatar img { width: 32px; height: 32px; object-fit: cover; display: block; }
+  .nav-user__avatar img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    display: block;
+  }
   .nav-user__name {
     max-width: 10ch;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .nav-user__estado { color: var(--text); padding: 0 8px; }
+  .nav-user__estado {
+    color: var(--text);
+    padding: 0 8px;
+  }
   .nav-out {
     padding: 0 12px;
     background: transparent;
@@ -209,7 +242,9 @@ const { nav, a11y, auth } = copy;
     font-size: var(--fs-small);
     z-index: 2;
   }
-  .nav__session [hidden] { display: none !important; }
+  .nav__session [hidden] {
+    display: none !important;
+  }
   .nav__cta {
     display: none;
   }
@@ -230,7 +265,9 @@ const { nav, a11y, auth } = copy;
   .nav__toggle span {
     height: 2px;
     background: var(--white);
-    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out);
   }
   .nav[data-open] .nav__toggle span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
@@ -287,10 +324,16 @@ const { nav, a11y, auth } = copy;
     }
   }
   @media (max-width: 1099px) {
-    .nav-auth__long { display: none; }
-    .nav-auth__short { display: inline; }
+    .nav-auth__long {
+      display: none;
+    }
+    .nav-auth__short {
+      display: inline;
+    }
     .nav-user__name,
-    .nav-user__estado { display: none; }
+    .nav-user__estado {
+      display: none;
+    }
   }
   @media (min-width: 1024px) {
     .nav__links {
@@ -322,9 +365,9 @@ const { nav, a11y, auth } = copy;
       );
     };
     toggle.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
-    nav.querySelectorAll('.nav__links a').forEach((a) =>
-      a.addEventListener('click', () => setOpen(false)),
-    );
+    nav
+      .querySelectorAll('.nav__links a')
+      .forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.hasAttribute('data-open')) {
         setOpen(false);

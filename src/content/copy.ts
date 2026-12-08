@@ -197,5 +197,3 @@ export const copy = {
     goProfile: 'Completar perfil',
   },
 } as const;
-
-export type Copy = typeof copy;

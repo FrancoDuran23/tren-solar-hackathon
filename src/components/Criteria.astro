@@ -9,10 +9,23 @@ const { criteria: c } = copy;
 
     <!-- Control de acceso: una línea con el molinete, sin card ni borde lateral -->
     <p class="gate">
-      <svg class="gate__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 21V9M4 9h9M4 13h9M4 17h9" /><circle cx="17" cy="7" r="3" /><path d="M17 10v11" />
+      <svg
+        class="gate__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 21V9M4 9h9M4 13h9M4 17h9" />
+        <circle cx="17" cy="7" r="3" />
+        <path d="M17 10v11" />
       </svg>
-      <span><strong>{c.gate}</strong> {c.gateNote}</span>
+      <span>
+        <strong>{c.gate}</strong> {c.gateNote}
+      </span>
     </p>
 
     <ol class="ledger">
@@ -27,13 +40,18 @@ const { criteria: c } = copy;
     <!-- Tracción: no es la quinta fila; es el bloque que pesa más -->
     <article class="traction tk-panel tk-corner" aria-labelledby="trac-title">
       <div class="traction__head">
-        <p class="tag mono"><i aria-hidden="true"></i>{c.traction.tag}</p>
+        <p class="tag mono">
+          <i aria-hidden="true"></i>
+          {c.traction.tag}
+        </p>
         <h3 id="trac-title">{c.traction.title}</h3>
       </div>
       <div class="traction__body">
         <p class="ttext">{c.traction.text}</p>
         <ul class="chips mono" aria-label="Tipos de evidencia">
-          {c.traction.chips.map((ch) => <li>{ch}</li>)}
+          {c.traction.chips.map((ch) => (
+            <li>{ch}</li>
+          ))}
         </ul>
         <p class="tnote">{c.traction.note}</p>
       </div>

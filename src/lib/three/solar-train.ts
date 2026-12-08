@@ -30,10 +30,10 @@ import {
 
 /* ───────── Dimensiones (unidades de escena) ───────── */
 export const CAR_LEN = 3.9; // largo de la caja recta por coche
-export const CAR_W = 1.0;
-export const CAR_H = 1.3; // alto de la caja (desde el piso de la caja)
-export const FLOOR_Y = 0.42; // altura del piso de la caja sobre el riel
-export const NOSE_LEN = 1.05;
+const CAR_W = 1.0;
+const CAR_H = 1.3; // alto de la caja (desde el piso de la caja)
+const FLOOR_Y = 0.42; // altura del piso de la caja sobre el riel
+const NOSE_LEN = 1.05;
 export const GAP = 0.14; // separación entre coches (fuelle)
 export const CARS = 2; // dúo: cabina + cabina (Franco: son DOS vagones)
 
@@ -82,12 +82,19 @@ type Painter = (centroid: Vector3, normal: Vector3) => Color;
  * `perVertex`: el color se decide por vértice (normal promediada) y se interpola, así
  * los bordes de región que cruzan la malla en diagonal (nariz) no quedan en escalera.
  */
-function loft(profile: Vector2[], rings: Ring[], paint: Painter, cap: boolean, perVertex = false): BufferGeometry {
+function loft(
+  profile: Vector2[],
+  rings: Ring[],
+  paint: Painter,
+  cap: boolean,
+  perVertex = false,
+): BufferGeometry {
   const pos: number[] = [];
   const col: number[] = [];
   const n = profile.length;
   const R = rings.length;
-  const P = (r: Ring, i: number) => new Vector3(profile[i % n]!.x * r.sx, profile[i % n]!.y * r.sy, r.z);
+  const P = (r: Ring, i: number) =>
+    new Vector3(profile[i % n]!.x * r.sx, profile[i % n]!.y * r.sy, r.z);
   const faceNormal = (a: Vector3, b: Vector3, c: Vector3) =>
     new Vector3().subVectors(b, a).cross(new Vector3().subVectors(c, a)).normalize();
   const tri = (a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Color, cc: Color) => {
@@ -157,7 +164,10 @@ function loft(profile: Vector2[], rings: Ring[], paint: Painter, cap: boolean, p
       if (perVertex) {
         tri(a, b, c, paint(a, capN), paint(b, capN), paint(c, capN));
       } else {
-        const ctr = new Vector3().addVectors(a, b).add(c).multiplyScalar(1 / 3);
+        const ctr = new Vector3()
+          .addVectors(a, b)
+          .add(c)
+          .multiplyScalar(1 / 3);
         const cc = paint(ctr, faceNormal(a, b, c));
         tri(a, b, c, cc, cc, cc);
       }
@@ -206,7 +216,8 @@ function paintNose(z0: number, dir: 1 | -1): Painter {
     let base: Color = n.y > 0.72 ? C.roof : C.white;
     // Parabrisas envolvente: la pendiente del techo que mira adelante (centro); parantes blancos
     if (fwd > 0.22 && n.y > 0.12) {
-      const g = smooth(0.46 * CAR_H, 0.46 * CAR_H + E, c.y) * (1 - smooth(0.55, 0.68, Math.abs(n.x)));
+      const g =
+        smooth(0.46 * CAR_H, 0.46 * CAR_H + E, c.y) * (1 - smooth(0.55, 0.68, Math.abs(n.x)));
       base = mix(base, C.glass, g);
     }
     // Faldón naranja: banda continua que sube en cuña hacia la cabina (poster)
@@ -233,10 +244,22 @@ function clipBandY(poly: Vector2[], y0: number, y1: number): Vector2[] {
     }
     return out;
   };
-  return clip(clip(poly, (p) => p.y >= y0, y0), (p) => p.y <= y1, y1);
+  return clip(
+    clip(poly, (p) => p.y >= y0, y0),
+    (p) => p.y <= y1,
+    y1,
+  );
 }
 
-function box(w: number, h: number, d: number, mat: MeshStandardMaterial, x: number, y: number, z: number): Mesh {
+function box(
+  w: number,
+  h: number,
+  d: number,
+  mat: MeshStandardMaterial,
+  x: number,
+  y: number,
+  z: number,
+): Mesh {
   const m = new Mesh(new BoxGeometry(w, h, d), mat);
   m.position.set(x, y, z);
   m.castShadow = true;
@@ -263,7 +286,7 @@ export interface SolarTrain {
 }
 
 /** Largo de la vía (el tren recorre ±trackLength/2 menos su propio largo) */
-export const TRACK_LEN = 110;
+const TRACK_LEN = 110;
 
 export function buildSolarTrain(): SolarTrain {
   const group = new Group();
@@ -273,7 +296,12 @@ export function buildSolarTrain(): SolarTrain {
   const WHEEL_R = 0.17;
   const profile = sectionProfile(96);
 
-  const bodyMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.48, metalness: 0.06, flatShading: true });
+  const bodyMat = new MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.48,
+    metalness: 0.06,
+    flatShading: true,
+  });
   const glassMat = new MeshStandardMaterial({
     color: C.glass,
     roughness: 0.18,
@@ -281,8 +309,18 @@ export function buildSolarTrain(): SolarTrain {
     emissive: new Color('#2a4e86'),
     emissiveIntensity: 0.18,
   });
-  const inkMat = new MeshStandardMaterial({ color: C.ink, roughness: 0.85, metalness: 0.1, flatShading: true });
-  const darkMat = new MeshStandardMaterial({ color: C.ink2, roughness: 0.7, metalness: 0.2, flatShading: true });
+  const inkMat = new MeshStandardMaterial({
+    color: C.ink,
+    roughness: 0.85,
+    metalness: 0.1,
+    flatShading: true,
+  });
+  const darkMat = new MeshStandardMaterial({
+    color: C.ink2,
+    roughness: 0.7,
+    metalness: 0.2,
+    flatShading: true,
+  });
   const panelMat = new MeshStandardMaterial({
     color: new Color('#22304d'),
     roughness: 0.2,
@@ -316,7 +354,18 @@ export function buildSolarTrain(): SolarTrain {
     car.position.y = FLOOR_Y;
 
     /* Caja */
-    const body = new Mesh(loft(profile, [{ z: zs, sx: 1, sy: 1 }, { z: ze, sx: 1, sy: 1 }], paintBody, false), bodyMat);
+    const body = new Mesh(
+      loft(
+        profile,
+        [
+          { z: zs, sx: 1, sy: 1 },
+          { z: ze, sx: 1, sy: 1 },
+        ],
+        paintBody,
+        false,
+      ),
+      bodyMat,
+    );
     body.castShadow = true;
     body.receiveShadow = true;
     car.add(body);
@@ -341,7 +390,9 @@ export function buildSolarTrain(): SolarTrain {
       // Puertas: hoja oscura a cada extremo del coche, con vidrio a la altura de la banda
       for (const zd of [zs + 0.05 + doorW / 2, ze - 0.05 - doorW / 2]) {
         car.add(box(0.012, 0.94 * CAR_H - 0.14, doorW, darkMat, x, (0.94 * CAR_H + 0.14) / 2, zd));
-        car.add(box(0.016, winY1 - winY0 - 0.1, doorW - 0.08, glassMat, x, (winY0 + winY1) / 2, zd));
+        car.add(
+          box(0.016, winY1 - winY0 - 0.1, doorW - 0.08, glassMat, x, (winY0 + winY1) / 2, zd),
+        );
       }
     }
 
@@ -370,7 +421,8 @@ export function buildSolarTrain(): SolarTrain {
     }
 
     /* Fuelle entre coches */
-    if (k < CARS - 1) car.add(box(CAR_W * 0.86, CAR_H * 0.92, GAP + 0.04, inkMat, 0, CAR_H * 0.47, ze + GAP / 2));
+    if (k < CARS - 1)
+      car.add(box(CAR_W * 0.86, CAR_H * 0.92, GAP + 0.04, inkMat, 0, CAR_H * 0.47, ze + GAP / 2));
 
     /* Narices en los extremos del tren */
     const noses: Array<{ at: number; dir: 1 | -1 }> = [];
@@ -391,7 +443,15 @@ export function buildSolarTrain(): SolarTrain {
       for (const side of [-1, 1]) {
         const cabW = 0.26;
         car.add(
-          box(0.012, winY1 - winY0, cabW, glassMat, side * (CAR_W / 2 * 0.988), (winY0 + winY1) / 2, at + dir * (0.02 + cabW / 2)),
+          box(
+            0.012,
+            winY1 - winY0,
+            cabW,
+            glassMat,
+            side * ((CAR_W / 2) * 0.988),
+            (winY0 + winY1) / 2,
+            at + dir * (0.02 + cabW / 2),
+          ),
         );
       }
 
@@ -425,12 +485,18 @@ export function buildSolarTrain(): SolarTrain {
         for (const k2 of [0, 1]) {
           const lamp = new Mesh(new CylinderGeometry(0.034, 0.034, 0.03, 12), lampMat);
           lamp.rotation.x = Math.PI / 2;
-          lamp.position.set(side * tipSX * CAR_W * (0.27 + 0.14 * k2), CAR_H * 0.43, tipZ + dir * 0.012);
+          lamp.position.set(
+            side * tipSX * CAR_W * (0.27 + 0.14 * k2),
+            CAR_H * 0.43,
+            tipZ + dir * 0.012,
+          );
           car.add(lamp);
         }
       // Paragolpes navy (placa plana sobre la trompa) + logo "M" naranja
       // Paragolpes / acople (caja oscura baja en la punta)
-      car.add(box(tipSX * CAR_W - 0.1, 0.1 * CAR_H, 0.08, inkMat, 0, 0.06 * CAR_H, tipZ + dir * 0.03));
+      car.add(
+        box(tipSX * CAR_W - 0.1, 0.1 * CAR_H, 0.08, inkMat, 0, 0.06 * CAR_H, tipZ + dir * 0.03),
+      );
       car.add(box(0.18, 0.14, 0.12, darkMat, 0, 0.1 * CAR_H, tipZ + dir * 0.06));
       const m = new Shape();
       m.moveTo(-0.11, 0);
@@ -451,11 +517,29 @@ export function buildSolarTrain(): SolarTrain {
       car.add(logo);
       // Display "JUJUY" (franja naranja luminosa sobre el parabrisas)
       const tD = 0.3;
-      const disp = box(0.42, 0.06, 0.025, orangeMat, 0, noseSY(tD) * CAR_H + 0.012, at + dir * tD * NOSE_LEN);
+      const disp = box(
+        0.42,
+        0.06,
+        0.025,
+        orangeMat,
+        0,
+        noseSY(tD) * CAR_H + 0.012,
+        at + dir * tD * NOSE_LEN,
+      );
       disp.rotation.x = dir * -0.45;
       car.add(disp);
       // Bajos bajo la nariz (parachoques)
-      car.add(box(CAR_W * 0.62 * tipSX + 0.2, 0.2, NOSE_LEN * 0.8, inkMat, 0, -0.1, at + dir * NOSE_LEN * 0.4));
+      car.add(
+        box(
+          CAR_W * 0.62 * tipSX + 0.2,
+          0.2,
+          NOSE_LEN * 0.8,
+          inkMat,
+          0,
+          -0.1,
+          at + dir * NOSE_LEN * 0.4,
+        ),
+      );
       car.add(box(0.5, 0.1, 0.08, darkMat, 0, 0.06, tipZ - dir * 0.02));
     }
 
@@ -463,7 +547,11 @@ export function buildSolarTrain(): SolarTrain {
   }
 
   /* Vía fija: rieles + durmientes (referencia estática para leer el avance) */
-  const railMat = new MeshStandardMaterial({ color: new Color('#5a606c'), roughness: 0.3, metalness: 0.75 });
+  const railMat = new MeshStandardMaterial({
+    color: new Color('#5a606c'),
+    roughness: 0.3,
+    metalness: 0.75,
+  });
   for (const side of [-1, 1]) {
     const rail = new Mesh(new BoxGeometry(0.05, 0.05, TRACK_LEN), railMat);
     rail.position.set(side * 0.42, 0.025, 0);
@@ -471,7 +559,11 @@ export function buildSolarTrain(): SolarTrain {
     group.add(rail);
   }
   materials.push(railMat);
-  const sleeperMat = new MeshStandardMaterial({ color: new Color('#2b2f3a'), roughness: 0.9, metalness: 0.05 });
+  const sleeperMat = new MeshStandardMaterial({
+    color: new Color('#2b2f3a'),
+    roughness: 0.9,
+    metalness: 0.05,
+  });
   materials.push(sleeperMat);
   const sleeperPitch = 0.62;
   const nSleeper = Math.floor(TRACK_LEN / sleeperPitch);
@@ -485,6 +577,19 @@ export function buildSolarTrain(): SolarTrain {
   sleepers.receiveShadow = true;
   group.add(sleepers);
 
-  const noseTip = new Vector3(0, FLOOR_Y + (noseSY(1) * CAR_H) / 2, z0 + CARS * CAR_LEN + (CARS - 1) * GAP + NOSE_LEN);
-  return { group, cars, wheels, wheelRadius: WHEEL_R, noseTip, length: total, trackLength: TRACK_LEN, materials };
+  const noseTip = new Vector3(
+    0,
+    FLOOR_Y + (noseSY(1) * CAR_H) / 2,
+    z0 + CARS * CAR_LEN + (CARS - 1) * GAP + NOSE_LEN,
+  );
+  return {
+    group,
+    cars,
+    wheels,
+    wheelRadius: WHEEL_R,
+    noseTip,
+    length: total,
+    trackLength: TRACK_LEN,
+    materials,
+  };
 }

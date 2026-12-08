@@ -1,4 +1,9 @@
-import { queryRead, queryUpsert, type EntregaWrite, type StoredEntrega } from '../lib/entrega-record';
+import {
+  queryRead,
+  queryUpsert,
+  type EntregaWrite,
+  type StoredEntrega,
+} from '../lib/entrega-record';
 import { getPool } from './db';
 
 export async function saveEntrega(write: EntregaWrite): Promise<StoredEntrega> {

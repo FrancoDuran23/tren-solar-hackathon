@@ -28,12 +28,22 @@ export type EntregaField = keyof EntregaInput;
 export type EntregaErrors = Partial<Record<EntregaField, string>>;
 
 export const FIELDS: EntregaField[] = [
-  'proyecto', 'responsable', 'email', 'jujuy', 'localidad', 'repo', 'demo', 'video',
-  'tractionTipo', 'tractionNumero', 'tractionEvidencia', 'descripcion',
+  'proyecto',
+  'responsable',
+  'email',
+  'jujuy',
+  'localidad',
+  'repo',
+  'demo',
+  'video',
+  'tractionTipo',
+  'tractionNumero',
+  'tractionEvidencia',
+  'descripcion',
 ];
 
-export const REPO_HOSTS = ['github.com', 'gitlab.com', 'codeberg.org'];
-export const VIDEO_HOSTS = ['youtube.com', 'youtu.be', 'vimeo.com', 'loom.com', 'drive.google.com'];
+const REPO_HOSTS = ['github.com', 'gitlab.com', 'codeberg.org'];
+const VIDEO_HOSTS = ['youtube.com', 'youtu.be', 'vimeo.com', 'loom.com', 'drive.google.com'];
 
 /** Límite de payload (bytes) aceptado por la API. */
 export const MAX_PAYLOAD = 8 * 1024;
@@ -112,8 +122,13 @@ export function validateEntrega(d: EntregaInput): EntregaErrors {
 /** Normaliza un body desconocido a EntregaInput (strings recortados; sanitiza control chars). */
 export function coerceEntrega(raw: unknown): EntregaInput {
   const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  // eslint-disable-next-line no-control-regex
-  const s = (k: string) => (typeof o[k] === 'string' ? (o[k] as string).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim() : '');
+  const s = (k: string) => {
+    const value = o[k];
+    if (typeof value !== 'string') return '';
+    // ASCII controls other than tab, LF, and CR. The class is intentional.
+    // eslint-disable-next-line no-control-regex
+    return value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+  };
   return {
     proyecto: s('proyecto'),
     responsable: s('responsable'),

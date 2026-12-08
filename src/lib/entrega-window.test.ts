@@ -10,9 +10,12 @@ test('ventana de edición de la entrega', async (t) => {
     assert.equal(entregaEditsOpen(end), true);
   });
 
-  await t.test('queda cerrada un milisegundo después del 15 de noviembre de 2026, 23:59 ART', () => {
-    assert.equal(entregaEditsOpen(end + 1), false);
-  });
+  await t.test(
+    'queda cerrada un milisegundo después del 15 de noviembre de 2026, 23:59 ART',
+    () => {
+      assert.equal(entregaEditsOpen(end + 1), false);
+    },
+  );
 
   await t.test('está abierta durante el build', () => {
     assert.equal(entregaEditsOpen(Date.parse('2026-11-01T00:00:00-03:00')), true);

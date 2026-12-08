@@ -193,7 +193,9 @@ export default function RouteMap() {
 
   useEffect(() => {
     const svg = svgRef.current;
-    svg?.querySelectorAll<SVGGElement>('g.stp').forEach((g, i) => g.classList.toggle('sel', i === sel));
+    svg
+      ?.querySelectorAll<SVGGElement>('g.stp')
+      .forEach((g, i) => g.classList.toggle('sel', i === sel));
     const g = geo.current;
     if (!g) return;
     const from = g.cur;
@@ -342,7 +344,10 @@ function chevron(x: number, y: number, deg: number, cls: string) {
   const c = document.createElementNS(NS, 'path');
   c.setAttribute('class', `rt-chev ${cls}`);
   c.setAttribute('d', 'M-8 -5.2 L2.4 0 L-8 5.2');
-  c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+  c.setAttribute(
+    'transform',
+    `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})`,
+  );
   return c;
 }
 
